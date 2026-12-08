@@ -342,7 +342,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 12.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -549,7 +549,7 @@ radius = 7.0
 height = 64.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5v8ci"]
-size = Vector2(31, 8)
+size = Vector2(31, 2)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5v8ci"]
 radius = 25.0
@@ -567,10 +567,8 @@ arrow_file = ExtResource("2_5v8ci")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1156586980]
 position = Vector2(0, -23)
 sprite_frames = SubResource("SpriteFrames_0x0b3")
-animation = &"shot"
+animation = &"idle"
 autoplay = "idle"
-frame = 13
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618275770]
 position = Vector2(0, 6)
@@ -597,12 +595,12 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=1955655464]
-position = Vector2(0.5, 38)
+position = Vector2(-1, 44)
 shape = SubResource("RectangleShape2D_5v8ci")
 
 [node name="AttackAreaLeft" type="Area2D" parent="." unique_id=499809043]
 collision_layer = 0
-collision_mask = 4
+collision_mask = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaLeft" unique_id=1854826745]
 position = Vector2(-39, 11)
@@ -610,7 +608,7 @@ shape = SubResource("CapsuleShape2D_5v8ci")
 
 [node name="AttackAreaRight" type="Area2D" parent="." unique_id=811232178]
 collision_layer = 0
-collision_mask = 4
+collision_mask = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaRight" unique_id=1230938805]
 position = Vector2(38, 10)
