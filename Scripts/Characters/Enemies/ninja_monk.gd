@@ -20,7 +20,7 @@ var direction : float = 1.0
 var is_player_entered : bool = false
 var is_edge : bool = false
 var is_invulnerable_or_dead : bool = false
-var player : Node2D
+var player : Player
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
@@ -78,10 +78,10 @@ func _physics_process(_delta: float) -> void:
 	if state == State.RUN and player != null:
 		should_move = true
 		if  global_position.distance_to(player.global_position) <= distance :
-			if PlayerManager.flip_h and not animated_sprite.flip_h :
+			if player.animated_sprite.flip_h and not animated_sprite.flip_h :
 				if global_position.x < player.global_position.x :
 					should_move = false
-			elif not PlayerManager.flip_h and animated_sprite.flip_h :
+			elif not player.animated_sprite.flip_h and animated_sprite.flip_h :
 				if player.global_position.x < global_position.x :
 					should_move = false
 
