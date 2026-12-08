@@ -24,6 +24,7 @@ var player : Player
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
+var attack_frames : Array[int] = [2 , 8]
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
@@ -34,6 +35,8 @@ var is_dead : bool = false
 @onready var attack_timer : Timer = $Timers/AttackTimer
 @onready var damage_timer : Timer = $Timers/DamageTimer
 @onready var damage_area : Area2D = $DamageArea
+@onready var attack_to_left_area : Area2D = $AttackAreaNodes/AttackLeftArea
+@onready var attack_to_right_area : Area2D = $AttackAreaNodes/AttackRightArea
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -69,10 +72,18 @@ func _ready() -> void:
 	damage_timer.one_shot = false
 	# Set the delay between attacks.
 	attack_timer.wait_time = attack_time
-	# TODO
-	# if not attack_timer.timeout.is_connected()
-
-
+	# Connect Attack Timer Signal
+	if not attack_timer.timeout.is_connected(attack_timer_timeout):
+		attack_timer.timeout.connect(attack_timer_timeout)
+	# Connect attack area signals
+	if not attack_to_left_area.body_entered.is_connected(_on_attack_left_area_body_entered):
+		attack_to_left_area.body_entered.connect(_on_attack_left_area_body_entered)
+	if not attack_to_left_area.body_exited.is_connected(_on_attack_left_area_body_exited):
+		attack_to_left_area.body_exited.connect(_on_attack_left_area_body_exited)
+	if not attack_to_right_area.body_entered.is_connected(_on_attack_right_area_body_entered):
+		attack_to_right_area.body_entered.connect(_on_attack_right_area_body_entered)
+	if not attack_to_right_area.body_exited.is_connected(_on_attack_right_area_body_exited):
+		attack_to_right_area.body_exited.connect(_on_attack_right_area_body_exited)
 #------------------------------- Player Movement
 
 func _physics_process(_delta: float) -> void:
@@ -182,17 +193,16 @@ func update_flip_h() -> void :
 	if velocity.x > 0 :
 		if animated_sprite.flip_h :
 			animated_sprite.flip_h = false
-			# attack_left_area.set_deferred("monitoring" , false)
-			# attack_right_area.set_deferred("monitoring" , true)
+			attack_to_left_area.set_deferred("monitoring" , false)
+			attack_to_right_area.set_deferred("monitoring" , true)
 	elif velocity.x < 0 :
 		if not animated_sprite.flip_h :
 			animated_sprite.flip_h = true
-			# attack_left_area.set_deferred("monitoring" , true)
-			# attack_right_area.set_deferred("monitoring" , false)
+			attack_to_left_area.set_deferred("monitoring" , true)
+			attack_to_right_area.set_deferred("monitoring" , false)
 
 func animation_frame_changed() -> void :
-	# TODO Fix This part of code with correct frame number
-	if state == State.ATTACK and animated_sprite.frame == 1:
+	if state == State.ATTACK and animated_sprite.frame in attack_frames:
 		attack()
 
 #------------------------------- Wake Up Handle
@@ -232,8 +242,9 @@ func take_damage_for_enemy(damage_number:float) -> void :
 func death() -> void :
 	# TODO
 	# spawn_heal_item()
-	# TODO damage to player disable
 	damage_area.set_deferred("monitoring",false)
+	attack_to_left_area.set_deferred("monitoring" , false)
+	attack_to_right_area.set_deferred("monitoring" , false)
 	if not damage_timer.is_stopped() :
 		damage_timer.stop()
 	change_state(State.DEATH)
@@ -304,50 +315,56 @@ func finish_attack() -> void :
 		attack_timer.stop()
 
 
-# TODO check this part logic
-# func _on_attack_right_area_body_entered(body: Node2D) -> void:
-# 	if body is not Player :
-# 		return
-# 	# after little delay attack to player
-# 	await get_tree().create_timer(first_attack_delay).timeout
-# if not is_inside_tree()
-# or not attack_right_area.overlaps
-# _body(body) or player == null or state==STATE.HURT or state
-#  == STATE.DEATH:
-# 		return
-# 	change_state(STATE.ATTACK)
-# 	can_attack = true
-# 	if timer_attack.is_stopped() :
-# 		timer_attack.start()
+func _on_attack_right_area_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		return
+	# after little delay attack to player
+	await get_tree().create_timer(attack_first_delay).timeout
+	if (
+		not is_inside_tree()
+		or not attack_to_right_area.overlaps_body(body)
+		or player == null
+		or state == State.HURT
+		or state == State.DEATH
+	):
+		return
+	change_state(State.ATTACK)
+	can_attack = true
+	if attack_timer.is_stopped() :
+		attack_timer.start()
 
 
-# func _on_attack_right_area_body_exited(body: Node2D) -> void:
-# 	if body is not Player :
-# 		return
-# 	finish_attack()
-# 	can_attack = false
+func _on_attack_right_area_body_exited(body: Node2D) -> void:
+	if not body.is_in_group("player") :
+		return
+	finish_attack()
+	can_attack = false
 
 
-# func _on_attack_left_area_body_entered(body: Node2D) -> void:
-# 	if body is not Player :
-# 		return
-# 	# after little delay attack to player
-# 	await get_tree().create_timer(first_attack_delay).timeout
-# 	if not is_inside_tree()
-# or not attack_left_area.overlaps_body(body) or
-# player == null or state==STATE.HURT or state == STATE.DEATH :
-# 		return
-# 	change_state(STATE.ATTACK)
-# 	if timer_attack.is_stopped() :
-# 		timer_attack.start()
-# 	can_attack = true
+func _on_attack_left_area_body_entered(body: Node2D) -> void:
+	if body is not Player :
+		return
+	# after little delay attack to player
+	await get_tree().create_timer(attack_first_delay).timeout
+	if (
+		not is_inside_tree()
+		or not attack_to_left_area.overlaps_body(body)
+		or player == null
+		or state == State.HURT
+		or state == State.DEATH
+	):
+		return
+	change_state(State.ATTACK)
+	if attack_timer.is_stopped() :
+		attack_timer.start()
+	can_attack = true
 
 
-# func _on_attack_left_area_body_exited(body: Node2D) -> void:
-# 	if body is not Player :
-# 		return
-# 	finish_attack()
-# 	can_attack = false
+func _on_attack_left_area_body_exited(body: Node2D) -> void:
+	if body is not Player :
+		return
+	finish_attack()
+	can_attack = false
 
 
 #------------------------------- Attack Timer Handle
