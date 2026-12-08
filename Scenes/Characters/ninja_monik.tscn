@@ -284,6 +284,12 @@ height = 64.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q7l6p"]
 size = Vector2(1014, 537)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtiic"]
+height = 44.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sdln2"]
+height = 44.0
+
 [node name="NinjaMonikBody2D" type="CharacterBody2D" unique_id=1751137401]
 collision_layer = 4
 script = ExtResource("1_q7l6p")
@@ -332,9 +338,21 @@ shape = SubResource("RectangleShape2D_q7l6p")
 
 [node name="AttackAreaNodes" type="Node2D" parent="." unique_id=1793141565]
 
-[node name="Area2D" type="Area2D" parent="AttackAreaNodes" unique_id=372499715]
+[node name="AttackRightArea" type="Area2D" parent="AttackAreaNodes" unique_id=372499715]
+collision_layer = 0
+collision_mask = 2
 
-[node name="Area2D2" type="Area2D" parent="AttackAreaNodes" unique_id=1168981100]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaNodes/AttackRightArea" unique_id=414082204]
+position = Vector2(36, 12)
+shape = SubResource("CapsuleShape2D_gtiic")
+
+[node name="AttackLeftArea" type="Area2D" parent="AttackAreaNodes" unique_id=1168981100]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaNodes/AttackLeftArea" unique_id=627212355]
+position = Vector2(-34, 12)
+shape = SubResource("CapsuleShape2D_sdln2")
 
 [node name="DamageArea" type="Area2D" parent="." unique_id=1394559086]
 collision_layer = 0
