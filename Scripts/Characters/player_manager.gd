@@ -1,0 +1,56 @@
+extends Node
+
+signal health_change(value)
+signal player_dead
+signal player_get_hit
+
+var invincibility_frames_time : float = 0.5
+var invincibility_id : int =  0
+var is_player_alive : bool = true
+var player_can_get_hit : bool = true
+var health : int = 100 :
+	set(value):
+		health = value
+		health_change.emit(health)
+
+#------------------------- Health Manager
+func decrease_health(value : int) -> void:
+	if not player_can_get_hit or not is_player_alive:
+		return
+	health = max(health - value, 0)
+	if health == 0 :
+		is_player_alive = false
+		player_dead.emit()
+		# DEBUG BEGIN
+		if OS.is_debug_build() :
+			print("Player Health : " + str(health))
+		# DEBUG END
+	else :
+		player_get_hit.emit()
+		# DEBUG BEGIN
+		if OS.is_debug_build() :
+			print("Player Health : " + str(health))
+		# DEBUG END
+	player_can_get_hit = false
+	invincibility_frames()
+
+func increase_health(value : int) -> void:
+	health = min(health + value , 100)
+
+#------------------------ Game Over Functions
+
+func reset() -> void :
+	invincibility_id = 0
+	health = 100
+	player_can_get_hit = true
+	is_player_alive = true
+
+#------------------------- Player Invincibility Frames
+
+func  invincibility_frames() -> void :
+	invincibility_id += 1
+	var my_id := invincibility_id
+	await get_tree().create_timer(invincibility_frames_time , true).timeout
+	if my_id != invincibility_id :
+		return
+	player_can_get_hit = true
