@@ -335,3 +335,11 @@ shape = SubResource("RectangleShape2D_q7l6p")
 [node name="Area2D" type="Area2D" parent="AttackAreaNodes" unique_id=372499715]
 
 [node name="Area2D2" type="Area2D" parent="AttackAreaNodes" unique_id=1168981100]
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1394559086]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=9474484]
+position = Vector2(0, 12)
+shape = SubResource("CapsuleShape2D_q7l6p")

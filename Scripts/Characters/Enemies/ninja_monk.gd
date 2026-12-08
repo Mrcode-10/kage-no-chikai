@@ -5,8 +5,8 @@ enum State {
 }
 
 @export var max_health : float = 40
-@export var attack_damage : float = 10
-@export var normal_damage : float = 5
+@export var attack_damage : int = 10
+@export var normal_damage : int = 5
 @export var speed : float = 200
 @export var can_chase_player : bool = true
 @export var attack_time : float = 2
@@ -33,6 +33,7 @@ var is_dead : bool = false
 @onready var wake_up_area : Area2D = $WakeUpArea
 @onready var attack_timer : Timer = $Timers/AttackTimer
 @onready var damage_timer : Timer = $Timers/DamageTimer
+@onready var damage_area : Area2D = $DamageArea
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -48,6 +49,12 @@ func _ready() -> void:
 
 	if not animated_sprite.frame_changed.is_connected(animation_frame_changed):
 		animated_sprite.frame_changed.connect(animation_frame_changed)
+
+	# Connect Damage Area Signals To Functions
+	if not damage_area.body_entered.is_connected(damage_to_player_entered):
+		damage_area.body_entered.connect(damage_to_player_entered)
+	if not damage_area.body_exited.is_connected(damage_to_player_exited):
+		damage_area.body_exited.connect(damage_to_player_exited)
 
 
 	# Connect Timers Signals
@@ -226,6 +233,7 @@ func death() -> void :
 	# TODO
 	# spawn_heal_item()
 	# TODO damage to player disable
+	damage_area.set_deferred("monitoring",false)
 	if not damage_timer.is_stopped() :
 		damage_timer.stop()
 	change_state(State.DEATH)
