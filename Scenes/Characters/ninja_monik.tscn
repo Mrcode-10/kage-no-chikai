@@ -328,8 +328,9 @@ height = 44.0
 [node name="NinjaMonikBody2D" type="CharacterBody2D" unique_id=1751137401]
 collision_layer = 4
 script = ExtResource("1_q7l6p")
-cast_attack_time = 5.0
+distance = 40.0
 konai_file = ExtResource("2_6gk61")
+cast_frames = Array[int]([1])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 sprite_frames = SubResource("SpriteFrames_gtiic")
