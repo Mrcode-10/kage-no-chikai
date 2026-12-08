@@ -4,6 +4,7 @@ enum State {
 	IDLE , RUN , ATTACK , HURT , DEATH , CAST
 }
 
+@export var stop_distance_x : float = 25
 @export var max_health : float = 40
 @export var attack_damage : int = 10
 @export var normal_damage : int = 5
@@ -17,6 +18,8 @@ enum State {
 @export var chance_number_for_two_attack : float = 1
 @export var cast_attack_time : float = 2
 @export var konai_file : PackedScene
+@export var attack_frames : Array[int] = [2 , 8]
+@export var cast_frames : Array[int] = [1,3]
 var can_use_cast_attack : bool = false
 var can_use_two_attack : bool = false
 var is_distance_ok : bool = true
@@ -30,8 +33,6 @@ var player : Player
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
-var attack_frames : Array[int] = [2 , 8]
-var cast_frames : Array[int] = [1,3]
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
