@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 enum State {
-	IDLE , RUN , ATTACK , HURT , DEATH
+	IDLE , RUN , ATTACK , HURT , DEATH , CAST
 }
 
 @export var max_health : float = 40
@@ -13,6 +13,12 @@ enum State {
 @export var damage_time : float = 1
 @export var attack_first_delay : float = 1
 @export var distance : float = 30
+@export var cast_attack_min_distance : float = 280.0
+@export var chance_number_for_two_attack : float = 1
+@export var cast_attack_time : float = 2
+@export var konai_file : PackedScene
+var can_use_cast_attack : bool = false
+var can_use_two_attack : bool = false
 var is_distance_ok : bool = true
 var health : float = 40
 var state : State = State.IDLE
@@ -25,6 +31,7 @@ var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
 var attack_frames : Array[int] = [2 , 8]
+var cast_frames : Array[int] = [1,3]
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
@@ -37,6 +44,9 @@ var attack_frames : Array[int] = [2 , 8]
 @onready var damage_area : Area2D = $DamageArea
 @onready var attack_to_left_area : Area2D = $AttackAreaNodes/AttackLeftArea
 @onready var attack_to_right_area : Area2D = $AttackAreaNodes/AttackRightArea
+@onready var cast_timer : Timer = $Timers/CastTimer
+@onready var left_target : Node2D = $konaiTargetNodes/LeftTarget
+@onready var right_target : Node2D = $konaiTargetNodes/RightTarget
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -59,6 +69,9 @@ func _ready() -> void:
 	if not damage_area.body_exited.is_connected(damage_to_player_exited):
 		damage_area.body_exited.connect(damage_to_player_exited)
 
+	# Connect Cast Timer Signals
+	if not cast_timer.timeout.is_connected(cast_timer_timeout):
+		cast_timer.timeout.connect(cast_timer_timeout)
 
 	# Connect Timers Signals
 	if not damage_timer.timeout.is_connected(damage_timer_timeout):
@@ -72,6 +85,9 @@ func _ready() -> void:
 	damage_timer.one_shot = false
 	# Set the delay between attacks.
 	attack_timer.wait_time = attack_time
+	cast_timer.wait_time = cast_attack_time
+	cast_timer.one_shot = false
+
 	# Connect Attack Timer Signal
 	if not attack_timer.timeout.is_connected(attack_timer_timeout):
 		attack_timer.timeout.connect(attack_timer_timeout)
@@ -84,6 +100,8 @@ func _ready() -> void:
 		attack_to_right_area.body_entered.connect(_on_attack_right_area_body_entered)
 	if not attack_to_right_area.body_exited.is_connected(_on_attack_right_area_body_exited):
 		attack_to_right_area.body_exited.connect(_on_attack_right_area_body_exited)
+
+	_check_chance()
 #------------------------------- Player Movement
 
 func _physics_process(_delta: float) -> void:
@@ -93,7 +111,10 @@ func _physics_process(_delta: float) -> void:
 
 	# Handle enemy movement
 	change_direction()
-	if state == State.RUN and player != null:
+	# Handle Two attack cast
+	if can_use_two_attack :
+		_check_distance()
+	if state == State.RUN and player != null and not can_use_cast_attack:
 		should_move = true
 		if  global_position.distance_to(player.global_position) <= distance :
 			if player.animated_sprite.flip_h and not animated_sprite.flip_h :
@@ -109,6 +130,8 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	# Animation Handle
 	if not is_edge :
+		update_flip_h()
+	if can_use_cast_attack :
 		update_flip_h()
 	update_animation()
 
@@ -154,12 +177,14 @@ func change_state(new_state : State) -> void:
 				animated_sprite.play("death")
 			State.ATTACK :
 				animated_sprite.play("attack")
+			State.CAST :
+				animated_sprite.play("cast")
 			_:
 				pass
 
 #-------------------------------- Animation Handle
 func update_animation() -> void :
-	if state == State.HURT or state==State.ATTACK:
+	if state == State.HURT or state==State.ATTACK or state == State.CAST:
 		return
 	# Animation Handle
 	if is_on_floor() :
@@ -167,7 +192,10 @@ func update_animation() -> void :
 			and is_distance_ok
 			and is_player_entered
 			and global_position.distance_to(player.global_position) > distance):
-			change_state(State.RUN)
+			if can_use_cast_attack :
+				change_state(State.IDLE)
+			else :
+				change_state(State.RUN)
 
 		else:
 			change_state(State.IDLE)
@@ -180,6 +208,13 @@ func update_animation() -> void :
 	# 		change_state(State.JUMP)
 
 func update_flip_h() -> void :
+	if can_use_cast_attack :
+		update_flip_h_cast_attack()
+
+	else :
+		update_flip_h_near_attack()
+
+func update_flip_h_near_attack() -> void:
 	if player != null :
 		if abs(global_position.x - player.global_position.x) < 25 :
 			velocity.x = 0
@@ -201,22 +236,56 @@ func update_flip_h() -> void :
 			attack_to_left_area.set_deferred("monitoring" , true)
 			attack_to_right_area.set_deferred("monitoring" , false)
 
+func update_flip_h_cast_attack() -> void:
+	if player == null :
+		# DEBUG BEGIN
+		if OS.is_debug_build() :
+			print("cast flip player is null")
+		# DEBUG END
+		return
+	if comparison_player_and_enemy_x() :
+		if animated_sprite.flip_h:
+			# DEBUG BEGIN
+			if OS.is_debug_build():
+				print("cast flip h : " + str(animated_sprite.flip_h))
+			# DEBUG END
+			animated_sprite.flip_h = false
+			attack_to_left_area.set_deferred("monitoring" , false)
+			attack_to_right_area.set_deferred("monitoring" , true)
+	else :
+		if not animated_sprite.flip_h:
+			# DEBUG BEGIN
+			if OS.is_debug_build() :
+				print("cast flip h : " + str(animated_sprite.flip_h))
+			# DEBUG END
+			animated_sprite.flip_h = true
+			attack_to_left_area.set_deferred("monitoring" , true)
+			attack_to_right_area.set_deferred("monitoring" , false)
+
+func comparison_player_and_enemy_x() -> bool:
+	return player.global_position.x > global_position.x
+
 func animation_frame_changed() -> void :
 	if state == State.ATTACK and animated_sprite.frame in attack_frames:
 		attack()
+
+	elif state == State.CAST and animated_sprite.frame in cast_frames:
+		cast_spawn()
 
 #------------------------------- Wake Up Handle
 func wake_up_area_body_entered(body : Node2D) -> void:
 	if body.is_in_group("player") :
 		player = body
 		is_player_entered = true
-		change_state(State.RUN)
+		if not can_use_cast_attack :
+			change_state(State.RUN)
 
 func wake_up_area_body_exited(body : Node2D) -> void:
 	if body.is_in_group("player"):
 		player = null
 		is_player_entered = false
 		change_state(State.IDLE)
+		cast_timer_finish()
 
 
 #------------------------------ Hurt And Death Handle
@@ -242,6 +311,7 @@ func take_damage_for_enemy(damage_number:float) -> void :
 func death() -> void :
 	# TODO
 	# spawn_heal_item()
+	cast_timer_finish()
 	damage_area.set_deferred("monitoring",false)
 	attack_to_left_area.set_deferred("monitoring" , false)
 	attack_to_right_area.set_deferred("monitoring" , false)
@@ -261,6 +331,9 @@ func animation_finished() -> void :
 	elif animated_sprite.animation == "death" :
 		queue_free()
 	elif animated_sprite.animation == "attack" :
+		change_state(State.IDLE)
+		update_animation()
+	elif animated_sprite.animation == "cast":
 		change_state(State.IDLE)
 		update_animation()
 
@@ -380,6 +453,54 @@ func attack_timer_timeout() -> void:
 	change_state(State.ATTACK)
 
 
+#------------------------------------ Cast
+func cast_spawn() -> void:
+	if konai_file == null :
+		return
+	var konai : Konai = konai_file.instantiate()
+	if konai != null :
+		if animated_sprite.flip_h:
+				# TODO
+				konai.global_position = left_target.global_position
+				konai.set("direction", -1)
+		else:
+			# TODO
+			konai.global_position = right_target.global_position
+			konai.set("direction", 1)
+			# TODO Implement arrow shooting logic here
+		get_tree().current_scene.add_child(konai)
+
+
+func cast_timer_start() -> void:
+	if cast_timer.is_stopped():
+		cast_timer.start()
+
+func cast_timer_finish() -> void:
+	if not cast_timer.is_stopped():
+		cast_timer.stop()
+
+func cast_timer_timeout() -> void:
+	if state == State.DEATH or state == State.HURT or is_dead :
+		return
+	change_state(State.CAST)
+
+
+
+
+#------------------------------------ Two Attack First Check
+func _check_chance() -> void:
+	if randf() <= chance_number_for_two_attack :
+		can_use_two_attack = true
+
+func _check_distance() -> void:
+	if player == null :
+		return
+	if global_position.distance_to(player.global_position) <= cast_attack_min_distance :
+		can_use_cast_attack = false
+		cast_timer_finish()
+		return
+	can_use_cast_attack = true
+	cast_timer_start()
 
 #------------------------------------ TODO boss manager for boss
 # func boss_dead_function() -> void :
