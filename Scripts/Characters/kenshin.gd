@@ -321,7 +321,7 @@ func stomp_enemy(enemy: Node2D) -> void:
 	if enemy.has_method("take_damage_for_enemy"):
 		stomp_enemy_count += 1
 		enemy.take_damage_for_enemy(stomp_enemy_damage)
-		velocity.y += jump_velocity
+		velocity.y = jump_velocity
 		if stomp_enemy_count >= stomp_max_number:
 			stomp_area.set_deferred("monitoring" , false)
 			if stimp_timer.is_stopped():
@@ -337,20 +337,27 @@ func stomp_timer_timeout() -> void:
 		stomp_area.set_deferred("monitoring" , true)
 
 #--------------------------------- Attack Area Damage Functions
-func attack_area_damage(enemies: Array[Node2D]) -> void:
+func attack_area_damage_bodies(enemies: Array[Node2D]) -> void:
+	for enemy in enemies:
+		if enemy.has_method("take_damage_for_enemy"):
+			enemy.take_damage_for_enemy(attack_damage)
+
+func attack_area_damage_areas(enemies: Array[Area2D]) -> void:
 	for enemy in enemies:
 		if enemy.has_method("take_damage_for_enemy"):
 			enemy.take_damage_for_enemy(attack_damage)
 
 func attack() -> void:
 	if animated_sprite.flip_h:
-		attack_area_damage(attack_area_left.get_overlapping_bodies())
+		attack_area_damage_bodies(attack_area_left.get_overlapping_bodies())
+		attack_area_damage_areas(attack_area_left.get_overlapping_areas())
 		# DEBUG BEGIN
 		if OS.is_debug_build():
 			print("Attack Area Left Damage Applied")
 		# DEBUG END
 	else:
-		attack_area_damage(attack_area_right.get_overlapping_bodies())
+		attack_area_damage_bodies(attack_area_right.get_overlapping_bodies())
+		attack_area_damage_areas(attack_area_right.get_overlapping_areas())
 		# DEBUG BEGIN
 		if OS.is_debug_build():
 			print("Attack Area Right Damage Applied")
