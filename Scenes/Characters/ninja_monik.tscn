@@ -2,11 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://c02f2u186cg1n" path="res://Assets/Sprites/Ninja_Monk/Attack_1.png" id="1_jopen"]
 [ext_resource type="Script" uid="uid://htuyuw2bok7u" path="res://Scripts/Characters/Enemies/ninja_monk.gd" id="1_q7l6p"]
+[ext_resource type="PackedScene" uid="uid://x34yuw3qjhek" path="res://Scenes/konai.tscn" id="2_6gk61"]
 [ext_resource type="Texture2D" uid="uid://yiccdee6203h" path="res://Assets/Sprites/Ninja_Monk/Attack_2.png" id="2_q7l6p"]
 [ext_resource type="Texture2D" uid="uid://dduhh5f2ahxc8" path="res://Assets/Sprites/Ninja_Monk/Dead.png" id="3_sdln2"]
 [ext_resource type="Texture2D" uid="uid://d1lscok3tldox" path="res://Assets/Sprites/Ninja_Monk/Hurt.png" id="4_6gk61"]
 [ext_resource type="Texture2D" uid="uid://bto18vj0dl7fw" path="res://Assets/Sprites/Ninja_Monk/Idle.png" id="5_y1a4i"]
 [ext_resource type="Texture2D" uid="uid://db0plbrcrj7aw" path="res://Assets/Sprites/Ninja_Monk/Run.png" id="6_ipl7p"]
+[ext_resource type="Texture2D" uid="uid://dgdybs07k6vcn" path="res://Assets/Sprites/Ninja_Monk/Cast.png" id="7_sdln2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awd3s"]
 atlas = ExtResource("1_jopen")
@@ -47,6 +49,22 @@ region = Rect2(288, 0, 96, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6w1w"]
 atlas = ExtResource("2_q7l6p")
 region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gk61"]
+atlas = ExtResource("7_sdln2")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1a4i"]
+atlas = ExtResource("7_sdln2")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipl7p"]
+atlas = ExtResource("7_sdln2")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o64th"]
+atlas = ExtResource("7_sdln2")
+region = Rect2(288, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_40yqu"]
 atlas = ExtResource("3_sdln2")
@@ -183,6 +201,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6gk61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1a4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipl7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o64th")
+}],
+"loop": 0,
+"name": &"cast",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_40yqu")
 }, {
 "duration": 1.0,
@@ -282,7 +317,7 @@ radius = 6.0
 height = 64.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q7l6p"]
-size = Vector2(1014, 537)
+size = Vector2(1736, 595.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtiic"]
 height = 44.0
@@ -293,11 +328,14 @@ height = 44.0
 [node name="NinjaMonikBody2D" type="CharacterBody2D" unique_id=1751137401]
 collision_layer = 4
 script = ExtResource("1_q7l6p")
+cast_attack_time = 5.0
+konai_file = ExtResource("2_6gk61")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 sprite_frames = SubResource("SpriteFrames_gtiic")
-animation = &"idle"
+animation = &"cast"
 autoplay = "idle"
+frame = 3
 
 [node name="CollisionShapeBottom" type="CollisionShape2D" parent="." unique_id=1810900557]
 position = Vector2(1, 46)
@@ -328,6 +366,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WakeUpArea" unique_id=306491299]
+position = Vector2(0, -29.25)
 shape = SubResource("RectangleShape2D_q7l6p")
 
 [node name="Timers" type="Node" parent="." unique_id=392236000]
@@ -335,6 +374,8 @@ shape = SubResource("RectangleShape2D_q7l6p")
 [node name="AttackTimer" type="Timer" parent="Timers" unique_id=1400575950]
 
 [node name="DamageTimer" type="Timer" parent="Timers" unique_id=501163622]
+
+[node name="CastTimer" type="Timer" parent="Timers" unique_id=1271195961]
 
 [node name="AttackAreaNodes" type="Node2D" parent="." unique_id=1793141565]
 
@@ -361,3 +402,11 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=9474484]
 position = Vector2(0, 12)
 shape = SubResource("CapsuleShape2D_q7l6p")
+
+[node name="konaiTargetNodes" type="Node2D" parent="." unique_id=1902648671]
+
+[node name="LeftTarget" type="Node2D" parent="konaiTargetNodes" unique_id=1201946449]
+position = Vector2(-34, 6)
+
+[node name="RightTarget" type="Node2D" parent="konaiTargetNodes" unique_id=2015811647]
+position = Vector2(36, 6)
