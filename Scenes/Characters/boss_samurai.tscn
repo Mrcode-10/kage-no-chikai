@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c85ijjpoj6m3h"]
 
-[ext_resource type="Script" uid="uid://htuyuw2bok7u" path="res://Scripts/Characters/ninja_monk.gd" id="1_nq3g6"]
-[ext_resource type="PackedScene" uid="uid://x34yuw3qjhek" path="res://Scenes/Objects/konai.tscn" id="2_4g0kt"]
+[ext_resource type="Script" uid="uid://cndf4hin8bcy3" path="res://Scripts/Characters/samurai_commender.gd" id="1_nq3g6"]
 [ext_resource type="Texture2D" uid="uid://bfp6ov0em21pw" path="res://Assets/Sprites/Samurai_Commander/Attack_1.png" id="3_0p2ow"]
 [ext_resource type="Texture2D" uid="uid://dtisemritohg2" path="res://Assets/Sprites/Samurai_Commander/Attack_2.png" id="4_ouqob"]
 [ext_resource type="Texture2D" uid="uid://g5jqiw7ce1og" path="res://Assets/Sprites/Samurai_Commander/Attack_3.png" id="5_vrv5r"]
@@ -291,7 +290,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"protect",
-"speed": 10.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -343,21 +342,18 @@ height = 44.0
 scale = Vector2(1.5, 1.5)
 collision_layer = 4
 script = ExtResource("1_nq3g6")
+protect_change_number = 0.5
+stop_distance_x = 40.0
 max_health = 200.0
-attack_damage = 25
+speed = 240.0
 distance = 70.0
-cast_attack_min_distance = 540.0
-chance_number_for_two_attack = 0.0
-konai_file = ExtResource("2_4g0kt")
-cast_frames = Array[int]([1])
+attack_frames = Array[int]([2, 8, 11])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
-position = Vector2(11.333334, -14.666667)
+position = Vector2(6.0000005, -14.666667)
 sprite_frames = SubResource("SpriteFrames_et0hi")
-animation = &"protect"
+animation = &"idle"
 autoplay = "idle"
-frame = 1
-frame_progress = 1.0
 
 [node name="CollisionShapeBottom" type="CollisionShape2D" parent="." unique_id=1810900557]
 position = Vector2(1, 46)
