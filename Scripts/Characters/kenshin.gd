@@ -196,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			print("Attack Button Pressed")
 		# DEBUG END
 	elif event.is_action_pressed("power_attack"):
-		attack_button_pressed_count = 0
+		Engine.time_scale = 0.5
 		change_state(State.POWER_ATTACK)
 		can_change_state = false
 	elif event.is_action_pressed("shot"):
@@ -306,11 +306,8 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 		attack()
 
 	elif animated_sprite.animation == "power_attack" and animated_sprite.frame == 3:
-		# DEBUG BEGIN
-		if OS.is_debug_build():
-			print("Power Attack Frame Triggered")
-		# DEBUG END
-		# TODO: Implement power attack logic here
+		# TODO
+		power_attack()
 
 	elif animated_sprite.animation == "shot" and animated_sprite.frame == 11 :
 		spawn_arrow()
@@ -401,5 +398,10 @@ func pause_menu_create() -> void:
 	pause_menu_canvas_layer.add_child(pause_menu)
 	
 
-#-------------------------------------- Stomp Collision Shape Handle
-# func turn_of_collision_shape()
+#-------------------------------------- Power Attack
+func power_attack() -> void:
+	# TODO check can use power attack
+	if PlayerManager.can_use_stamina_count > 0 :
+		Engine.time_scale = 0.5
+		PlayerManager.player_power_attack_begin.emit()
+		PlayerManager.decrease_stamina(100)
