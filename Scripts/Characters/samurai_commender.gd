@@ -534,7 +534,7 @@ func _check_distance() -> void:
 func power_attack_function() -> void:
 	if can_uer_power_attack :
 		is_invulnerable_or_dead = false
-		take_damage_for_enemy(1000)
+		take_damage_for_enemy(60)
 
 func visible_on_screen_entered() -> void:
 	can_uer_power_attack = true
