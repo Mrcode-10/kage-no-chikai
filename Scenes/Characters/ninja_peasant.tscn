@@ -314,9 +314,8 @@ cast_frames = Array[int]([3])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 sprite_frames = SubResource("SpriteFrames_mtwte")
-animation = &"cast"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
 
 [node name="CollisionShapeBottom" type="CollisionShape2D" parent="." unique_id=1810900557]
 position = Vector2(1, 46)
@@ -391,3 +390,6 @@ position = Vector2(-34, 6)
 
 [node name="RightTarget" type="Node2D" parent="konaiTargetNodes" unique_id=2015811647]
 position = Vector2(36, 6)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=249866523]
+rect = Rect2(-30, -10, 60, 60)

@@ -5,14 +5,14 @@ signal player_dead
 signal player_get_hit
 signal player_power_attack
 signal player_power_attack_begin
-signal change_stamina
+signal change_stamina(value)
 
 var can_use_stamina_count : int = 5
 var invincibility_frames_time : float = 1
 var stamina : float = 100 :
 	set(value):
 		stamina = value
-		stamina
+		change_stamina.emit(value)
 var invincibility_id : int =  0
 var is_player_alive : bool = true
 var player_can_get_hit : bool = true
@@ -48,6 +48,8 @@ func increase_health(value : int) -> void:
 #------------------------ Game Over Functions
 
 func reset() -> void :
+	stamina = 100
+	can_use_stamina_count = 5
 	invincibility_id = 0
 	health = 100
 	player_can_get_hit = true

@@ -413,3 +413,6 @@ position = Vector2(-34, 6)
 
 [node name="RightTarget" type="Node2D" parent="konaiTargetNodes" unique_id=2015811647]
 position = Vector2(36, 6)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=8237487]
+rect = Rect2(-30, -10, 60, 60)

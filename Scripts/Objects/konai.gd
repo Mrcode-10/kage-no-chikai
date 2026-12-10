@@ -20,6 +20,9 @@ func _ready() -> void:
 	if not visible_on_screen.screen_exited.is_connected(visible_on_screen_notifier_2d_screen_exited):
 		visible_on_screen.screen_exited.connect(visible_on_screen_notifier_2d_screen_exited)
 
+	if not PlayerManager.player_power_attack.is_connected(power_atttack_function):
+		PlayerManager.player_power_attack.connect(power_atttack_function)
+
 	#if tween == null:
 		#tween = create_tween()
 		#tween.tween_property(
@@ -53,4 +56,9 @@ func take_damage_for_enemy(_value : float) -> void:
 
 #------------------------------------ Visible On Screen Handle
 func visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
+	
+	
+#------------------------------------- Power Attack Handle
+func power_atttack_function() ->void:
 	queue_free()

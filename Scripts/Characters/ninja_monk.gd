@@ -20,6 +20,7 @@ enum State {
 @export var konai_file : PackedScene
 @export var attack_frames : Array[int] = [2 , 8]
 @export var cast_frames : Array[int] = [1,3]
+var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
 var can_use_two_attack : bool = false
 var is_distance_ok : bool = true
@@ -48,6 +49,9 @@ var is_dead : bool = false
 @onready var cast_timer : Timer = $Timers/CastTimer
 @onready var left_target : Node2D = $konaiTargetNodes/LeftTarget
 @onready var right_target : Node2D = $konaiTargetNodes/RightTarget
+@onready var visible_on_screen_notif : VisibleOnScreenNotifier2D = (
+	$VisibleOnScreenNotifier2D
+)
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -73,6 +77,17 @@ func _ready() -> void:
 	# Connect Cast Timer Signals
 	if not cast_timer.timeout.is_connected(cast_timer_timeout):
 		cast_timer.timeout.connect(cast_timer_timeout)
+
+	# Connect Visible On Screen Functions To Signals
+	if not visible_on_screen_notif.screen_entered.is_connected(visible_on_screen_entered):
+		visible_on_screen_notif.screen_entered.connect(visible_on_screen_entered)
+	
+	if not visible_on_screen_notif.screen_exited.is_connected(visible_on_scrreen_exited):
+		visible_on_screen_notif.screen_exited.connect(visible_on_scrreen_exited)
+	
+	# Connect Player Manaer Power Attack Signal
+	if not PlayerManager.player_power_attack.is_connected(power_attack_function):
+		PlayerManager.player_power_attack.connect(power_attack_function)
 
 	# Connect Timers Signals
 	if not damage_timer.timeout.is_connected(damage_timer_timeout):
@@ -101,7 +116,7 @@ func _ready() -> void:
 		attack_to_right_area.body_entered.connect(_on_attack_right_area_body_entered)
 	if not attack_to_right_area.body_exited.is_connected(_on_attack_right_area_body_exited):
 		attack_to_right_area.body_exited.connect(_on_attack_right_area_body_exited)
-
+	
 	_check_chance()
 #------------------------------- Player Movement
 
@@ -513,3 +528,17 @@ func _check_distance() -> void:
 # 		return
 # 	is_invulnerable_or_dead = false
 # 	take_damage(1000)
+
+
+#------------------------------------ Power Attack Handle
+func power_attack_function() -> void:
+	if can_uer_power_attack :
+		is_invulnerable_or_dead = false
+		take_damage_for_enemy(1000)
+
+func visible_on_screen_entered() -> void:
+	can_uer_power_attack = true
+	
+
+func visible_on_scrreen_exited() -> void:
+	can_uer_power_attack = false
