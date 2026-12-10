@@ -1,7 +1,6 @@
 extends Control
 
 @export var delay_time : float = 0.2
-@export var level : PackedScene
 @onready var play_button : Button = $MarginContainer/VBoxContainer/CenterContainer2/PlayGameButton
 @onready var studio_site_button : Button = (
 	$MarginContainer/VBoxContainer/CenterContainer3/StudioSiteButton
@@ -44,7 +43,7 @@ func _ready() -> void:
 #------------------------------------ Button Pressed
 func play_game_button_pressed() -> void:
 	await delay()
-	get_tree().change_scene_to_packed(level)
+	get_tree().change_scene_to_file("res://Scenes/Levels/level_1.tscn")
 
 func studio_site_button_pressed() -> void:
 	await delay()
