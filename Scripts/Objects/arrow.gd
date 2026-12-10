@@ -1,0 +1,52 @@
+class_name Arrow
+
+extends Area2D
+
+@export var speed: float = 400.0
+@export var damage: int = 10
+@export var max_distance : float = 1000.0
+var direction : float = 1.0
+var tween : Tween = null
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var notif : VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
+
+func _ready() -> void:
+	# set the flip h of the arrow based on the direction variable
+	if direction < 0 :
+		animated_sprite.flip_h = true
+	else :
+		animated_sprite.flip_h = false
+	
+	if not notif.screen_exited.is_connected(visible_on_screen_notifier_2d_screen_exited) :
+		notif.screen_exited.connect(visible_on_screen_notifier_2d_screen_exited)
+
+	#if tween == null:
+		#tween = create_tween()
+		#tween.tween_property(
+			#self , "global_position",
+			#global_position + Vector2(direction * max_distance * 10, 0),
+			#max_distance /(speed)
+		#)
+		#tween.tween_callback(tween_completed)
+	
+func _physics_process(delta: float) -> void:
+	global_position = global_position + speed * Vector2(1,0) * direction * delta
+
+#------------------------ Body Entered
+func _body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage_for_enemy"):
+		body.take_damage_for_enemy(damage)
+	if tween != null:
+		tween.kill()
+	queue_free()
+
+#------------------------ Animation Finished
+func tween_completed() -> void:
+	if tween != null:
+		tween.kill()
+	queue_free()
+	
+#---------------------- Arrow Handle
+func visible_on_screen_notifier_2d_screen_exited() -> void :
+	print_debug("Display Exitede")
+	queue_free()
