@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ce57l33k3unn0"]
+
+[ext_resource type="Texture2D" uid="uid://d3ya58deaqtnn" path="res://Assets/Hammer.png" id="1_5f4if"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfhaw"]
+atlas = ExtResource("1_5f4if")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ebjs"]
+atlas = ExtResource("1_5f4if")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whqrt"]
+atlas = ExtResource("1_5f4if")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw1ju"]
+atlas = ExtResource("1_5f4if")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm0vd"]
+atlas = ExtResource("1_5f4if")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gtiic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfhaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ebjs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whqrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw1ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm0vd")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7unp0"]
+size = Vector2(32, 63)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=444590641]
+scale = Vector2(5, 5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=21268850]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_gtiic")
+frame = 4
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1965314082]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_7unp0")

@@ -38,6 +38,7 @@ enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg", "res://addons/
 [global_group]
 
 player=""
+explosion_targets=""
 
 [input]
 

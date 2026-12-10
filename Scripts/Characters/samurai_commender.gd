@@ -21,6 +21,10 @@ enum State {
 @export var konai_file : PackedScene
 @export var attack_frames : Array[int] = [2 , 8]
 @export var cast_frames : Array[int] = [1,3]
+@export var explosion_one : PackedScene
+@export var explosion_two : PackedScene
+@export var explosion_change : float = 0
+var explosion_targets : Array[Node]
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
 var can_use_two_attack : bool = false
@@ -53,10 +57,17 @@ var is_dead : bool = false
 @onready var visible_on_screen_notif : VisibleOnScreenNotifier2D = (
 	$VisibleOnScreenNotifier2D
 )
+@onready var explosion_animated_sprite : AnimatedSprite2D = $ExplosionAnimtedSprite
 
 #--------------------------- Ready and
 func _ready() -> void:
+	explosion_animated_sprite.hide()
+	explosion_targets = get_tree().get_nodes_in_group("explosion_targets")
 	health = max_health
+	
+	if not explosion_animated_sprite.animation_finished.is_connected(explosion_animation_finished):
+		explosion_animated_sprite.animation_finished.connect(explosion_animation_finished)
+	
 	# Connect Wake Up Area Signals
 	if not wake_up_area.body_entered.is_connected(wake_up_area_body_entered):
 		wake_up_area.body_entered.connect(wake_up_area_body_entered)
@@ -275,6 +286,8 @@ func comparison_player_and_enemy_x() -> bool:
 	return player.global_position.x > global_position.x
 
 func animation_frame_changed() -> void :
+	if state == State.ATTACK and animated_sprite.frame == attack_frames[0] :
+		explosion_begin()
 	if state == State.ATTACK and animated_sprite.frame in attack_frames:
 		attack()
 
@@ -309,6 +322,7 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		if protect() :
 			return
 		health = maxf(health-damage_number,0)
+		change_explosion_chance()
 		# Death handle
 		if health == 0 :
 			is_dead = true
@@ -385,7 +399,6 @@ func damage_to_player_exited(_body : Node2D):
 func damage_timer_timeout() -> void:
 	if player == null:
 		return
-	# TODO check this logic
 	player.take_damage(normal_damage)
 
 
@@ -476,14 +489,11 @@ func cast_spawn() -> void:
 	var konai : Konai = konai_file.instantiate()
 	if konai != null :
 		if animated_sprite.flip_h:
-				# TODO
 				konai.global_position = left_target.global_position
 				konai.set("direction", -1)
 		else:
-			# TODO
 			konai.global_position = right_target.global_position
 			konai.set("direction", 1)
-			# TODO Implement arrow shooting logic here
 		get_tree().current_scene.add_child(konai)
 
 
@@ -550,3 +560,45 @@ func protect() -> bool:
 		change_state(State.PROTECT)
 		return true
 	return false
+
+
+
+#---------------------------------- Explosion Handle
+func explosion() -> void:
+	var file : PackedScene
+	var random_number : int = randi()
+	if random_number % 2 == 0 and explosion_one :
+		file = explosion_one
+	elif explosion_two :
+		file = explosion_two
+	if file == null :
+		return
+	for target in explosion_targets :
+		var item = file.instantiate()
+		get_tree().current_scene.add_child(item)
+		item.global_position = (target as Node2D).global_position
+	
+func explosion_check_chance() -> bool:
+	return randf() <= explosion_change
+
+func change_explosion_chance() -> void:
+	if health > 160 and health <= 200 :
+		explosion_change = 0.2
+		
+	elif health <= 160 and health > 120 :
+		explosion_change = 0.4
+	
+	elif health <= 120 and health > 80 :
+		explosion_change = 0.5
+	
+	elif health <= 80 :
+		explosion_change = 0.6
+
+func explosion_begin() -> void:
+	if explosion_targets and explosion_check_chance():
+		explosion_animated_sprite.show()
+		explosion_animated_sprite.play("default")
+
+func explosion_animation_finished() -> void:
+	explosion()
+	explosion_animated_sprite.hide()
