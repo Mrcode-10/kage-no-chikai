@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://nw638uaap7kk"]
+
+[ext_resource type="Script" uid="uid://mywxof8sajl0" path="res://Scripts/UI/pause_menu.gd" id="1_r2i2h"]
+[ext_resource type="Texture2D" uid="uid://jhqbe0rnww6" path="res://Assets/Sprites/Kunoichi/Eating.png" id="1_rrvs5"]
+[ext_resource type="Texture2D" uid="uid://yny73nvkqlsv" path="res://Assets/Sprites/Samurai_Archer/Idle.png" id="2_8rf44"]
+[ext_resource type="Texture2D" uid="uid://c8pddvsn13jgd" path="res://Assets/BackGround/2/Night/1.png" id="2_23me3"]
+[ext_resource type="Texture2D" uid="uid://c21be2jv44b1k" path="res://Assets/BackGround/2/Night/2.png" id="3_deree"]
+[ext_resource type="Texture2D" uid="uid://c5pqdxn7a03gv" path="res://Assets/BackGround/2/Night/3.png" id="4_yq7um"]
+[ext_resource type="Texture2D" uid="uid://d0qpbsc8m7j7t" path="res://Assets/BackGround/2/Night/4.png" id="5_nqqw2"]
+[ext_resource type="Texture2D" uid="uid://do7f0p6pbulao" path="res://Assets/BackGround/2/Night/5.png" id="6_hanoc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1dhq"]
+bg_color = Color(0.78431374, 0.5882353, 0.18039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrvs5"]
+bg_color = Color(0.6117647, 0.44705883, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rf44"]
+bg_color = Color(0.8901961, 0.6901961, 0.29411766, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2i2h"]
+bg_color = Color(0.22745098, 0.21176471, 0.27450982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oykix"]
+bg_color = Color(0.15686275, 0.14509805, 0.18431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdnb7"]
+bg_color = Color(0.3137255, 0.29411766, 0.38039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwe8y"]
+atlas = ExtResource("1_rrvs5")
+region = Rect2(588.0208, 0.6526871, 129.52612, 127.34731)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2i2h"]
+atlas = ExtResource("2_8rf44")
+region = Rect2(-50.258453, 1.8517227, 153.32062, 127.34731)
+
+[node name="PauseMenu" type="Control" unique_id=259579562]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r2i2h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1194278333]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.07058824, 0.101960786, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=845755503]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_23me3")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1245366161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_deree")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=2134854155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_yq7um")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=196791873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_nqqw2")
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=609332118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_hanoc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=248013417]
+process_mode = 3
+custom_minimum_size = Vector2(1200, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -350.0
+offset_right = 600.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1397623384]
+process_mode = 3
+layout_mode = 2
+
+[node name="GameNameLabel" type="Label" parent="VBoxContainer/CenterContainer" unique_id=1880164163]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Pause Menu"
+
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer" unique_id=1309692602]
+process_mode = 3
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer" unique_id=1187385798]
+process_mode = 3
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer/CenterContainer2" unique_id=734687344]
+process_mode = 3
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.101960786, 0.07058824, 0.03137255, 1)
+theme_override_colors/font_pressed_color = Color(0.101960786, 0.07058824, 0.03137255, 1)
+theme_override_colors/font_hover_color = Color(0.101960786, 0.07058824, 0.03137255, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_b1dhq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rrvs5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8rf44")
+text = "ResumeButton"
+
+[node name="VSplitContainer2" type="VSplitContainer" parent="VBoxContainer" unique_id=35263928]
+process_mode = 3
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer" unique_id=1298208323]
+process_mode = 3
+layout_mode = 2
+
+[node name="QuitToMainMenuButton" type="Button" parent="VBoxContainer/CenterContainer3" unique_id=1283854845]
+process_mode = 3
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r2i2h")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oykix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kdnb7")
+text = "Quit Game"
+
+[node name="CenterContainer4" type="CenterContainer" parent="VBoxContainer" unique_id=1999257981]
+process_mode = 3
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/CenterContainer4" unique_id=662309684]
+process_mode = 3
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CenterContainer4/HBoxContainer" unique_id=325224325]
+process_mode = 3
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+texture = SubResource("AtlasTexture_pwe8y")
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/CenterContainer4/HBoxContainer" unique_id=739125214]
+process_mode = 3
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+texture = SubResource("AtlasTexture_r2i2h")
+flip_h = true
