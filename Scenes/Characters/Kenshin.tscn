@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wf1la8s6bpk7" path="res://Scripts/Characters/kenshin.gd" id="1_k6uj3"]
 [ext_resource type="Texture2D" uid="uid://bfuhxljo3wgcu" path="res://Assets/Sprites/Samurai_Archer/Attack_1.png" id="1_yo376"]
-[ext_resource type="PackedScene" uid="uid://c4ek3uaa3xc6i" path="res://Scenes/arrow.tscn" id="2_5v8ci"]
+[ext_resource type="PackedScene" uid="uid://c4ek3uaa3xc6i" path="res://Scenes/Objects/arrow.tscn" id="2_5v8ci"]
 [ext_resource type="Texture2D" uid="uid://bkvsb5r7yoklf" path="res://Assets/Sprites/Samurai_Archer/Attack_2.png" id="2_k6uj3"]
 [ext_resource type="Texture2D" uid="uid://crwrnm8iv22n8" path="res://Assets/Sprites/Samurai_Archer/Attack_3.png" id="3_5v8ci"]
 [ext_resource type="Texture2D" uid="uid://b5kjww0s2erg8" path="res://Assets/Sprites/Samurai_Archer/Dead.png" id="4_kl3nu"]
@@ -145,9 +145,21 @@ region = Rect2(896, 0, 128, 128)
 atlas = ExtResource("6_4lwkm")
 region = Rect2(1024, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h28cf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbxw0"]
 atlas = ExtResource("7_o3p78")
 region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5v8ci"]
+atlas = ExtResource("7_o3p78")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kl3nu"]
+atlas = ExtResource("7_o3p78")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3cu6"]
+atlas = ExtResource("7_o3p78")
+region = Rect2(1024, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lbqho"]
 atlas = ExtResource("1_yo376")
@@ -412,11 +424,25 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h28cf")
+"texture": SubResource("AtlasTexture_kbxw0")
 }],
 "loop": 0,
 "name": &"jump",
-"speed": 5.0
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5v8ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl3nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3cu6")
+}],
+"loop": 0,
+"name": &"landing",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -546,10 +572,10 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_84du3"]
 radius = 7.0
-height = 64.0
+height = 56.000004
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5v8ci"]
-size = Vector2(31, 2)
+size = Vector2(31, 1)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5v8ci"]
 radius = 25.0
@@ -560,8 +586,10 @@ radius = 25.0
 height = 58.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1467263905 groups=["player"]]
+scale = Vector2(1.5, 1.5)
 collision_layer = 2
 script = ExtResource("1_k6uj3")
+jump_velocity = -480.0
 arrow_file = ExtResource("2_5v8ci")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1156586980]
@@ -571,7 +599,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618275770]
-position = Vector2(0, 6)
+position = Vector2(0, 9.333334)
 shape = SubResource("CapsuleShape2D_84du3")
 
 [node name="Timers" type="Node" parent="." unique_id=712970879]
@@ -595,7 +623,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=1955655464]
-position = Vector2(-1, 44)
+position = Vector2(-0.66666675, 40.666668)
 shape = SubResource("RectangleShape2D_5v8ci")
 
 [node name="AttackAreaLeft" type="Area2D" parent="." unique_id=499809043]

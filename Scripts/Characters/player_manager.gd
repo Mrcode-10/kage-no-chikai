@@ -4,7 +4,7 @@ signal health_change(value)
 signal player_dead
 signal player_get_hit
 
-var invincibility_frames_time : float = 0.5
+var invincibility_frames_time : float = 1
 var invincibility_id : int =  0
 var is_player_alive : bool = true
 var player_can_get_hit : bool = true

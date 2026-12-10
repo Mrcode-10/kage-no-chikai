@@ -3,7 +3,7 @@ class_name Player
 extends CharacterBody2D
 
 enum State {
-	IDLE , RUN , ATTACK , POWER_ATTACK , HURT , SHOT , DEATH , JUMP
+	IDLE , RUN , ATTACK , POWER_ATTACK , HURT , SHOT , DEATH , JUMP , LANDING
 }
 
 @export var speed : float = 300.0
@@ -16,6 +16,10 @@ enum State {
 @export var stomp_max_number : int = 3
 @export var stomp_timer_duration : float = 3.0
 @export var attack_damage : int = 20
+@export var pause_menu_file : PackedScene
+@export var pause_menu_canvas_layer : CanvasLayer
+@export var game_over_scene : PackedScene
+var pause_menu_opened : bool = false
 var stomp_enemy_count : int = 0
 var state : State = State.IDLE
 var can_change_state : bool = true
@@ -25,6 +29,7 @@ var jump_button_pressed : bool = false
 var attack_frames : Array[int] = [3 , 8 , 14]
 var attack_frame_ends : Array[int] = [4 , 9 , 15]
 var attack_button_pressed_count : int = 0
+var can_landing : bool = false
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var coyote_jump_timer: Timer = $Timers/CoyoteJumpTimer
 @onready var buffer_jump_timer: Timer = $Timers/BufferJumpTimer
@@ -152,16 +157,24 @@ func change_state(new_state: State) -> void:
 			animated_sprite.play("death")
 		State.JUMP:
 			animated_sprite.play("jump")
+		State.LANDING:
+			animated_sprite.play("landing")
 
 
 #--------------------------------- Animation Update
 func animation_update() -> void:
 	if is_on_floor():
-		if abs(velocity.x) < 0.1 :
-			change_state(State.IDLE)
-		else:
+		if abs(velocity.x) >= 0.2 :
 			change_state(State.RUN)
+			can_landing = false
+		elif can_landing :
+			can_landing = false
+			can_change_state = false
+			change_state(State.LANDING)
+		else:
+			change_state(State.IDLE)
 	else:
+		can_landing = true
 		change_state(State.JUMP)
 
 func change_flip_h() -> void:
@@ -190,6 +203,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		attack_button_pressed_count = 0
 		change_state(State.SHOT)
 		can_change_state = false
+	elif event.is_action_pressed("pause_menu"):
+		if not pause_menu_opened :
+			pause_menu_create()
 
 	# DEBUG BEGIN
 	if OS.is_debug_build():
@@ -203,7 +219,10 @@ func _unhandled_input(event: InputEvent) -> void:
 #--------------------------------- Animation Finished Handle
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if not is_dead:
-		if state == State.ATTACK or state == State.POWER_ATTACK or state == State.SHOT:
+		if (state == State.ATTACK or
+			state == State.POWER_ATTACK or
+			state == State.SHOT or
+			state == State.LANDING):
 			if state == State.ATTACK :
 				attack_button_pressed_count = 0
 			can_change_state = true
@@ -227,7 +246,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		await get_tree().create_timer(reload_time).timeout
 		# TODO change this to gameover scene
 		PlayerManager.reset()
-		get_tree().reload_current_scene()
+		get_tree().change_scene_to_packed(game_over_scene)
 
 
 #--------------------------------- Player Manager Functions
@@ -279,6 +298,9 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 			attack_button_pressed_count = 0
 			can_change_state = true
 			animation_update()
+	
+	if animated_sprite.animation == "attack" :
+		attack_to_konia()
 
 	if animated_sprite.animation == "attack" and animated_sprite.frame in attack_frames:
 		attack()
@@ -350,15 +372,34 @@ func attack_area_damage_areas(enemies: Array[Area2D]) -> void:
 func attack() -> void:
 	if animated_sprite.flip_h:
 		attack_area_damage_bodies(attack_area_left.get_overlapping_bodies())
-		attack_area_damage_areas(attack_area_left.get_overlapping_areas())
+		#attack_area_damage_areas(attack_area_left.get_overlapping_areas())
 		# DEBUG BEGIN
 		if OS.is_debug_build():
 			print("Attack Area Left Damage Applied")
 		# DEBUG END
 	else:
 		attack_area_damage_bodies(attack_area_right.get_overlapping_bodies())
-		attack_area_damage_areas(attack_area_right.get_overlapping_areas())
+		#attack_area_damage_areas(attack_area_right.get_overlapping_areas())
 		# DEBUG BEGIN
 		if OS.is_debug_build():
 			print("Attack Area Right Damage Applied")
 		# DEBUG END
+
+func attack_to_konia() -> void:
+	if animated_sprite.flip_h:
+		#attack_area_damage_bodies(attack_area_left.get_overlapping_bodies())
+		attack_area_damage_areas(attack_area_left.get_overlapping_areas())
+	else:
+		#attack_area_damage_bodies(attack_area_right.get_overlapping_bodies())
+		attack_area_damage_areas(attack_area_right.get_overlapping_areas())
+
+#-------------------------------------- Pause Menu Handle
+func pause_menu_create() -> void:
+	var pause_menu : PauseMenu = pause_menu_file.instantiate() as PauseMenu
+	pause_menu.player = self
+	pause_menu_opened = true
+	pause_menu_canvas_layer.add_child(pause_menu)
+	
+
+#-------------------------------------- Stomp Collision Shape Handle
+# func turn_of_collision_shape()
