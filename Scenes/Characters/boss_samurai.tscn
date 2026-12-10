@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c85ijjpoj6m3h"]
 
 [ext_resource type="Script" uid="uid://cndf4hin8bcy3" path="res://Scripts/Characters/samurai_commender.gd" id="1_nq3g6"]
+[ext_resource type="Texture2D" uid="uid://c8ur8x17yvrav" path="res://Assets/2.png" id="2_4g0kt"]
 [ext_resource type="Texture2D" uid="uid://bfp6ov0em21pw" path="res://Assets/Sprites/Samurai_Commander/Attack_1.png" id="3_0p2ow"]
 [ext_resource type="Texture2D" uid="uid://dtisemritohg2" path="res://Assets/Sprites/Samurai_Commander/Attack_2.png" id="4_ouqob"]
 [ext_resource type="Texture2D" uid="uid://g5jqiw7ce1og" path="res://Assets/Sprites/Samurai_Commander/Attack_3.png" id="5_vrv5r"]
@@ -10,6 +11,70 @@
 [ext_resource type="Texture2D" uid="uid://b5fe8i82oml4t" path="res://Assets/Sprites/Samurai_Commander/Idle.png" id="9_sdbug"]
 [ext_resource type="Texture2D" uid="uid://wtj5ppghmkuc" path="res://Assets/Sprites/Samurai_Commander/Protect.png" id="10_4g0kt"]
 [ext_resource type="Texture2D" uid="uid://bc7xjd3qrseul" path="res://Assets/Sprites/Samurai_Commander/Run.png" id="10_22ch4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrv5r"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcy8i"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psmbq"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi50e"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdbug"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22ch4"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et0hi"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n68bp"]
+atlas = ExtResource("2_4g0kt")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gtiic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrv5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcy8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psmbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mi50e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdbug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22ch4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et0hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n68bp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ueaj"]
 atlas = ExtResource("3_0p2ow")
@@ -346,8 +411,16 @@ protect_change_number = 0.5
 stop_distance_x = 40.0
 max_health = 240.0
 speed = 240.0
+attack_time = 1.0
+attack_first_delay = 0.5
 distance = 70.0
 attack_frames = Array[int]([2, 8, 11])
+
+[node name="ExplosionAnimtedSprite" type="AnimatedSprite2D" parent="." unique_id=793859527]
+scale = Vector2(2.2, 2.2)
+sprite_frames = SubResource("SpriteFrames_gtiic")
+frame = 7
+frame_progress = 1.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 position = Vector2(6.0000005, -14.666667)
