@@ -504,3 +504,12 @@ position = Vector2(36, 6)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=8237487]
 rect = Rect2(-30, -10, 60, 60)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=674712042]
+custom_minimum_size = Vector2(200, 20)
+custom_maximum_size = Vector2(-1, 20)
+offset_left = -92.00001
+offset_top = -72.666664
+offset_right = 107.99999
+offset_bottom = -52.666664
+show_percentage = false
