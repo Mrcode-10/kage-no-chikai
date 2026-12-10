@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cf7ikvujn7ej1"]
+
+[ext_resource type="Script" uid="uid://doho66i3pj23t" path="res://Scripts/UI/hud.gd" id="1_sprlj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wkk6c"]
+bg_color = Color(0.16470589, 0.078431375, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sprlj"]
+bg_color = Color(0.78431374, 0.19607843, 0.23529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ny26j"]
+bg_color = Color(0.0627451, 0.14509805, 0.16470589, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdl0h"]
+bg_color = Color(0.18431373, 0.70980394, 0.65882355, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Hud" type="Control" unique_id=1080825261]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_sprlj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=300474744]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.3, 1.3)
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1588437939]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1327396345]
+layout_mode = 2
+
+[node name="HP" type="ProgressBar" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=413718963]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wkk6c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sprlj")
+value = 40.0
+show_percentage = false
+
+[node name="CenterContainer2" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=536839922]
+layout_mode = 2
+
+[node name="Stamina" type="ProgressBar" parent="MarginContainer/VBoxContainer/CenterContainer2" unique_id=304564735]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ny26j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fdl0h")
+value = 20.0
+show_percentage = false
