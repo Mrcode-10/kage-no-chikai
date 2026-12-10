@@ -14,12 +14,15 @@ var stamina_tween : Tween
 
 func _ready() -> void:
 	hp.value = PlayerManager.health
+	
+	stamina.value = PlayerManager.stamina
 
 
 	if not PlayerManager.health_change.is_connected(hp_animation):
 		PlayerManager.health_change.connect(hp_animation)
-
-	#TODO do this for stamina
+	
+	if not PlayerManager.change_stamina.is_connected(stamina_animation):
+		PlayerManager.change_stamina.connect(stamina_animation)
 
 
 #-------------------------------- Animation Handle
@@ -31,11 +34,10 @@ func hp_animation(value : float) -> void:
 		hp , "value" , value , animation_duration
 	)
 
-func stamina_animation() -> void:
+func stamina_animation(value : float) -> void:
 	if stamina_tween and stamina_tween.is_valid():
 		stamina_tween.kill()
 	stamina_tween = create_tween()
-	# TODO do this with stamina
 	stamina_tween.tween_property(
-		stamina , "value" , PlayerManager.health , animation_duration
+		stamina , "value" , value , animation_duration
 	)
