@@ -4,6 +4,7 @@ enum State {
 	IDLE , RUN , ATTACK , HURT , DEATH , CAST , PROTECT
 }
 
+@export var hp_animation_duration : float = 0.2
 @export var protect_change_number : float = 1
 @export var stop_distance_x : float = 25
 @export var max_health : float = 40
@@ -39,6 +40,7 @@ var player : Player
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
+var hp_tween : Tween
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
@@ -58,13 +60,16 @@ var is_dead : bool = false
 	$VisibleOnScreenNotifier2D
 )
 @onready var explosion_animated_sprite : AnimatedSprite2D = $ExplosionAnimtedSprite
+@onready var hp_bar : ProgressBar = $ProgressBar
 
 #--------------------------- Ready and
 func _ready() -> void:
 	explosion_animated_sprite.hide()
 	explosion_targets = get_tree().get_nodes_in_group("explosion_targets")
 	health = max_health
-	
+
+	hp_bar.value = (health / max_health) * 100
+
 	if not explosion_animated_sprite.animation_finished.is_connected(explosion_animation_finished):
 		explosion_animated_sprite.animation_finished.connect(explosion_animation_finished)
 	
@@ -322,6 +327,7 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		if protect() :
 			return
 		health = maxf(health-damage_number,0)
+		hp_animation()
 		change_explosion_chance()
 		# Death handle
 		if health == 0 :
@@ -584,15 +590,19 @@ func explosion_check_chance() -> bool:
 func change_explosion_chance() -> void:
 	if health > 160 and health <= 200 :
 		explosion_change = 0.2
+		protect_change_number = 0.5
 		
 	elif health <= 160 and health > 120 :
 		explosion_change = 0.4
+		protect_change_number = 0.6
 	
 	elif health <= 120 and health > 80 :
 		explosion_change = 0.5
+		protect_change_number = 0.65
 	
 	elif health <= 80 :
 		explosion_change = 0.6
+		protect_change_number = 0.7
 
 func explosion_begin() -> void:
 	if explosion_targets and explosion_check_chance():
@@ -602,3 +612,13 @@ func explosion_begin() -> void:
 func explosion_animation_finished() -> void:
 	explosion()
 	explosion_animated_sprite.hide()
+
+
+#--------------------------------------- Hp Bar Handle
+func hp_animation() -> void:
+	if hp_tween and hp_tween.is_valid():
+		hp_tween.kill()
+	hp_tween = create_tween()
+	hp_tween.tween_property(
+		hp_bar , "value" , (health / max_health) * 100, hp_animation_duration
+	)
