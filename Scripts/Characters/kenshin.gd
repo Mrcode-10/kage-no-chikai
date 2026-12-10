@@ -167,7 +167,7 @@ func animation_update() -> void:
 		if abs(velocity.x) >= 0.2 :
 			change_state(State.RUN)
 			can_landing = false
-		elif can_landing :
+		elif can_landing and not jump_button_pressed :
 			can_landing = false
 			can_change_state = false
 			change_state(State.LANDING)
