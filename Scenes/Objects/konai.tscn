@@ -1,31 +1,31 @@
 [gd_scene format=3 uid="uid://x34yuw3qjhek"]
 
-[ext_resource type="Script" uid="uid://crjojbh2tyogd" path="res://Scripts/konai.gd" id="1_7s3i2"]
-[ext_resource type="Texture2D" uid="uid://tqganfh0myel" path="res://Assets/Sprites/Ninja_Monk/Kunai.png" id="1_kkeou"]
+[ext_resource type="Script" uid="uid://crjojbh2tyogd" path="res://Scripts/Objects/konai.gd" id="1_m2si2"]
+[ext_resource type="Texture2D" uid="uid://tqganfh0myel" path="res://Assets/Sprites/Ninja_Monk/Kunai.png" id="2_m2si2"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7s3i2"]
-atlas = ExtResource("1_kkeou")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4f644"]
+atlas = ExtResource("2_m2si2")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ga64c"]
-atlas = ExtResource("1_kkeou")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmi27"]
+atlas = ExtResource("2_m2si2")
 region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ktsq"]
-atlas = ExtResource("1_kkeou")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0083r"]
+atlas = ExtResource("2_m2si2")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gtiic"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7s3i2")
+"texture": SubResource("AtlasTexture_4f644")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ga64c")
+"texture": SubResource("AtlasTexture_vmi27")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4ktsq")
+"texture": SubResource("AtlasTexture_0083r")
 }],
 "loop": 1,
 "name": &"idle",
@@ -35,19 +35,23 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gtiic"]
 
 [node name="KonaiArea" type="Area2D" unique_id=2046653007]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(3, 3)
 collision_layer = 8
 collision_mask = 3
-script = ExtResource("1_7s3i2")
+script = ExtResource("1_m2si2")
+speed = 1000.0
+max_distance = 2000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1685712421]
 sprite_frames = SubResource("SpriteFrames_gtiic")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.37435317
+frame_progress = 0.48746452
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=272625402]
 scale = Vector2(0.75179386, 0.68017834)
 shape = SubResource("CircleShape2D_gtiic")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1562238675]
 
 [connection signal="body_entered" from="." to="." method="_body_entered"]
