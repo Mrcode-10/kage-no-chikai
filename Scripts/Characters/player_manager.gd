@@ -3,8 +3,16 @@ extends Node
 signal health_change(value)
 signal player_dead
 signal player_get_hit
+signal player_power_attack
+signal player_power_attack_begin
+signal change_stamina
 
+var can_use_stamina_count : int = 5
 var invincibility_frames_time : float = 1
+var stamina : float = 100 :
+	set(value):
+		stamina = value
+		stamina
 var invincibility_id : int =  0
 var is_player_alive : bool = true
 var player_can_get_hit : bool = true
@@ -54,3 +62,11 @@ func  invincibility_frames() -> void :
 	if my_id != invincibility_id :
 		return
 	player_can_get_hit = true
+
+#------------------------- Player Stamina Handle
+func decrease_stamina(value : float):
+	can_use_stamina_count -= 1
+	stamina = max(stamina - value, 0)
+
+func increase_stamina(value : float):
+	stamina = min(stamina + value , 100)
