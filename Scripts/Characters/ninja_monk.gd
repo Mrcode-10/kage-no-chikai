@@ -496,6 +496,10 @@ func _check_chance() -> void:
 func _check_distance() -> void:
 	if player == null :
 		return
+	if is_edge and not can_attack :
+		can_use_cast_attack = true
+		cast_timer_start()
+		return
 	if global_position.distance_to(player.global_position) <= cast_attack_min_distance :
 		can_use_cast_attack = false
 		cast_timer_finish()

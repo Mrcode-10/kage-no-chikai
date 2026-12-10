@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7uw4fma713oa"]
 
-[ext_resource type="Script" uid="uid://htuyuw2bok7u" path="res://Scripts/Characters/Enemies/ninja_monk.gd" id="1_1ip4g"]
-[ext_resource type="PackedScene" uid="uid://doerlwclg23fs" path="res://Scenes/dart.tscn" id="2_1ip4g"]
+[ext_resource type="Script" uid="uid://htuyuw2bok7u" path="res://Scripts/Characters/ninja_monk.gd" id="1_1ip4g"]
+[ext_resource type="PackedScene" uid="uid://doerlwclg23fs" path="res://Scenes/Objects/dart.tscn" id="2_1ip4g"]
 [ext_resource type="Texture2D" uid="uid://b4nqqehutuqq2" path="res://Assets/Sprites/Ninja_Peasant/Attack_1.png" id="3_1ip4g"]
 [ext_resource type="Texture2D" uid="uid://sqgjaja6523w" path="res://Assets/Sprites/Ninja_Peasant/Attack_2.png" id="4_ghw85"]
 [ext_resource type="Texture2D" uid="uid://bml8k3g28s7ur" path="res://Assets/Sprites/Ninja_Peasant/Shot.png" id="5_uyh53"]
@@ -302,9 +302,12 @@ radius = 6.0
 height = 64.0
 
 [node name="Ninja_PeasantBody" type="CharacterBody2D" unique_id=1751137401]
+scale = Vector2(1.5, 1.5)
 collision_layer = 4
 script = ExtResource("1_1ip4g")
-distance = 40.0
+stop_distance_x = 40.0
+distance = 65.0
+cast_attack_min_distance = 600.0
 konai_file = ExtResource("2_1ip4g")
 attack_frames = Array[int]([3, 8])
 cast_frames = Array[int]([3])
@@ -362,7 +365,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaNodes/AttackRightArea" unique_id=414082204]
-position = Vector2(36, 12)
+position = Vector2(44, 12)
 shape = SubResource("CapsuleShape2D_6jiys")
 
 [node name="AttackLeftArea" type="Area2D" parent="AttackAreaNodes" unique_id=1168981100]
@@ -370,7 +373,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaNodes/AttackLeftArea" unique_id=627212355]
-position = Vector2(-34, 12)
+position = Vector2(-42, 12)
 shape = SubResource("CapsuleShape2D_y0d8w")
 
 [node name="DamageArea" type="Area2D" parent="." unique_id=1394559086]
