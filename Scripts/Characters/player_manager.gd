@@ -67,7 +67,6 @@ func  invincibility_frames() -> void :
 
 #------------------------- Player Stamina Handle
 func decrease_stamina(value : float):
-	can_use_stamina_count -= 1
 	stamina = max(stamina - value, 0)
 
 func increase_stamina(value : float):

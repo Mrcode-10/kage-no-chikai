@@ -404,7 +404,7 @@ func pause_menu_create() -> void:
 #-------------------------------------- Power Attack
 func power_attack() -> void:
 	# TODO check can use power attack
-	if PlayerManager.can_use_stamina_count > 0 :
+	if PlayerManager.stamina > 0 :
+		PlayerManager.decrease_stamina(20)
 		Engine.time_scale = 0.5
 		PlayerManager.player_power_attack_begin.emit()
-		PlayerManager.decrease_stamina(100)
