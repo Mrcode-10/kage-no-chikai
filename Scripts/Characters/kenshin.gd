@@ -252,6 +252,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 #--------------------------------- Player Manager Functions
 func die() -> void:
 	is_dead = true
+	Engine.time_scale = 1
 
 func get_hurt() -> void:
 	if not is_dead:
