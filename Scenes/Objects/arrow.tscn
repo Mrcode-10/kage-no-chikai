@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c4ek3uaa3xc6i"]
 
-[ext_resource type="Texture2D" uid="uid://c2f62rnyg5w0e" path="res://Assets/Sprites/Samurai_Archer/Arrow.png" id="1_2u0bd"]
-[ext_resource type="Script" uid="uid://dyer7e1s4yhib" path="res://Scripts/arrow.gd" id="1_h5x2m"]
+[ext_resource type="Script" uid="uid://dyer7e1s4yhib" path="res://Scripts/Objects/arrow.gd" id="1_48iav"]
+[ext_resource type="Texture2D" uid="uid://c2f62rnyg5w0e" path="res://Assets/Sprites/Samurai_Archer/Arrow.png" id="2_ti45y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h5x2m"]
-atlas = ExtResource("1_2u0bd")
+atlas = ExtResource("2_ti45y")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gtiic"]
@@ -23,10 +23,11 @@ radius = 4.0
 height = 52.0
 
 [node name="Arrow" type="Area2D" unique_id=787065220]
+scale = Vector2(1.5, 1.5)
 collision_layer = 0
 collision_mask = 5
-script = ExtResource("1_h5x2m")
-speed = 800.0
+script = ExtResource("1_48iav")
+speed = 1500.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1246278382]
 sprite_frames = SubResource("SpriteFrames_gtiic")
@@ -37,4 +38,8 @@ position = Vector2(2, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_pwe8y")
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1523893902]
+rect = Rect2(-50, -10, 100, 20)
+
 [connection signal="body_entered" from="." to="." method="_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="visible_on_screen_notifier_2d_screen_exited"]
