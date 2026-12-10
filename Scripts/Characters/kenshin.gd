@@ -140,6 +140,7 @@ func change_state(new_state: State) -> void:
 		return
 
 	state = new_state
+	Engine.time_scale = 1
 	match state:
 		State.IDLE:
 			animated_sprite.play("idle")
@@ -256,6 +257,7 @@ func die() -> void:
 
 func get_hurt() -> void:
 	if not is_dead:
+		Engine.time_scale = 1
 		change_state(State.HURT)
 		can_change_state = false
 
