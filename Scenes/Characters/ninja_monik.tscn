@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bto18vj0dl7fw" path="res://Assets/Sprites/Ninja_Monk/Idle.png" id="5_y1a4i"]
 [ext_resource type="Texture2D" uid="uid://db0plbrcrj7aw" path="res://Assets/Sprites/Ninja_Monk/Run.png" id="6_ipl7p"]
 [ext_resource type="Texture2D" uid="uid://dgdybs07k6vcn" path="res://Assets/Sprites/Ninja_Monk/Cast.png" id="7_sdln2"]
+[ext_resource type="Texture2D" uid="uid://bukajw43cdvxt" path="res://Assets/9.png" id="7_y1a4i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awd3s"]
 atlas = ExtResource("1_jopen")
@@ -325,6 +326,70 @@ height = 44.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sdln2"]
 height = 44.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s120g"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqcnb"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flnby"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3inv8"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11m7l"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lggjb"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d6va"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na5m8"]
+atlas = ExtResource("7_y1a4i")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pwe8y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s120g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqcnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flnby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3inv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11m7l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lggjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2d6va")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na5m8")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="NinjaMonikBody2D" type="CharacterBody2D" unique_id=1751137401]
 scale = Vector2(1.5, 1.5)
 collision_layer = 4
@@ -336,9 +401,8 @@ cast_frames = Array[int]([1])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 sprite_frames = SubResource("SpriteFrames_gtiic")
-animation = &"cast"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
 
 [node name="CollisionShapeBottom" type="CollisionShape2D" parent="." unique_id=1810900557]
 position = Vector2(1, 46)
@@ -416,3 +480,9 @@ position = Vector2(36, 6)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=8237487]
 rect = Rect2(-30, -10, 60, 60)
+
+[node name="DeathAnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=884775896]
+position = Vector2(0, 14.666667)
+sprite_frames = SubResource("SpriteFrames_pwe8y")
+frame = 7
+frame_progress = 1.0
