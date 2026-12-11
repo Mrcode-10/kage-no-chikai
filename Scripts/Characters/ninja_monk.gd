@@ -52,10 +52,16 @@ var is_dead : bool = false
 @onready var visible_on_screen_notif : VisibleOnScreenNotifier2D = (
 	$VisibleOnScreenNotifier2D
 )
+@onready var death_animated_sprite : AnimatedSprite2D = $DeathAnimatedSprite
 
 #--------------------------- Ready and
 func _ready() -> void:
 	health = max_health
+	
+	death_animated_sprite.hide()
+	if not death_animated_sprite.animation_finished.is_connected(death_animated_sprite_animation_finished):
+		death_animated_sprite.animation_finished.connect(death_animated_sprite_animation_finished)
+	
 	# Connect Wake Up Area Signals
 	if not wake_up_area.body_entered.is_connected(wake_up_area_body_entered):
 		wake_up_area.body_entered.connect(wake_up_area_body_entered)
@@ -327,6 +333,8 @@ func take_damage_for_enemy(damage_number:float) -> void :
 func death() -> void :
 	# TODO
 	# spawn_heal_item()
+	collision_shape.set_deferred("disabled",true)
+	set_deferred("collision_layer",0)
 	cast_timer_finish()
 	damage_area.set_deferred("monitoring",false)
 	attack_to_left_area.set_deferred("monitoring" , false)
@@ -345,7 +353,8 @@ func animation_finished() -> void :
 		change_state(State.RUN)
 		update_animation()
 	elif animated_sprite.animation == "death" :
-		queue_free()
+		animated_sprite.hide()
+		death_animated_sprite_begin()
 	elif animated_sprite.animation == "attack" :
 		change_state(State.IDLE)
 		update_animation()
@@ -542,3 +551,13 @@ func visible_on_screen_entered() -> void:
 
 func visible_on_scrreen_exited() -> void:
 	can_uer_power_attack = false
+
+
+#------------------------------------- Death Handle
+func death_animated_sprite_begin() ->void:
+	death_animated_sprite.show()
+	death_animated_sprite.play("default")
+	
+
+func death_animated_sprite_animation_finished() -> void:
+	queue_free()

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://g800xj6kwdp4" path="res://Assets/Sprites/Ninja_Peasant/Hurt.png" id="7_wf0e1"]
 [ext_resource type="Texture2D" uid="uid://yowebn8egkgx" path="res://Assets/Sprites/Ninja_Peasant/Idle.png" id="8_n7l0s"]
 [ext_resource type="Texture2D" uid="uid://b5xeohnt4ncyw" path="res://Assets/Sprites/Ninja_Peasant/Run.png" id="9_y6cy0"]
+[ext_resource type="Texture2D" uid="uid://bukajw43cdvxt" path="res://Assets/9.png" id="10_ghw85"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g4wtm"]
 atlas = ExtResource("3_1ip4g")
@@ -301,6 +302,70 @@ height = 44.0
 radius = 6.0
 height = 64.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s120g"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqcnb"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flnby"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3inv8"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11m7l"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lggjb"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d6va"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na5m8"]
+atlas = ExtResource("10_ghw85")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uyh53"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s120g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqcnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flnby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3inv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11m7l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lggjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2d6va")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na5m8")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Ninja_PeasantBody" type="CharacterBody2D" unique_id=1751137401]
 scale = Vector2(1.5, 1.5)
 collision_layer = 4
@@ -393,3 +458,9 @@ position = Vector2(36, 6)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=249866523]
 rect = Rect2(-30, -10, 60, 60)
+
+[node name="DeathAnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1238989808]
+position = Vector2(0, 14.666667)
+sprite_frames = SubResource("SpriteFrames_uyh53")
+frame = 7
+frame_progress = 1.0
