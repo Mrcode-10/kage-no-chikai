@@ -20,6 +20,7 @@ enum State {
 @export var konai_file : PackedScene
 @export var attack_frames : Array[int] = [2 , 8]
 @export var cast_frames : Array[int] = [1,3]
+@export var heal_item_changce_number : float = 1
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
 var can_use_two_attack : bool = false
@@ -34,6 +35,7 @@ var player : Player
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
+var heal_item_file : PackedScene = preload("res://Scenes/Objects/rice_heal.tscn")
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
@@ -186,7 +188,8 @@ func change_direction() -> void:
 func change_state(new_state : State) -> void:
 	if new_state != state and state != State.DEATH :
 		if state == State.HURT and new_state != State.DEATH :
-			is_invulnerable_or_dead = false
+			#is_invulnerable_or_dead = false
+			pass
 		state = new_state
 		match state :
 			State.IDLE :
@@ -331,8 +334,7 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		is_invulnerable_or_dead = true
 
 func death() -> void :
-	# TODO
-	# spawn_heal_item()
+	spawn_heal_item()
 	collision_shape.set_deferred("disabled",true)
 	set_deferred("collision_layer",0)
 	cast_timer_finish()
@@ -531,14 +533,6 @@ func _check_distance() -> void:
 	can_use_cast_attack = true
 	cast_timer_start()
 
-#------------------------------------ TODO boss manager for boss
-# func boss_dead_function() -> void :
-# 	if state == STATE.DEATH :
-# 		return
-# 	is_invulnerable_or_dead = false
-# 	take_damage(1000)
-
-
 #------------------------------------ Power Attack Handle
 func power_attack_function() -> void:
 	if can_uer_power_attack :
@@ -558,6 +552,14 @@ func death_animated_sprite_begin() ->void:
 	death_animated_sprite.show()
 	death_animated_sprite.play("default")
 	
-
+#-------------------------------------- Death Particle Handle
 func death_animated_sprite_animation_finished() -> void:
 	queue_free()
+
+
+#-------------------------------------- Heal Item Handle
+func spawn_heal_item() -> void:
+	if randf() <= heal_item_changce_number:
+		var heal_item : Node2D = heal_item_file.instantiate()
+		heal_item.global_position = global_position
+		get_tree().current_scene.add_child(heal_item)
