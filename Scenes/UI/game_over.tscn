@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c2psvhdr1hc05" path="res://Assets/skeleton_head.png" id="1_jxkuk"]
 [ext_resource type="Script" uid="uid://dhjwh158d33ud" path="res://Scripts/UI/game_over.gd" id="1_wpaxx"]
+[ext_resource type="AudioStream" uid="uid://bn4jw3g624r0" path="res://Assets/Audios/neo matsuri.mp3" id="3_jqelu"]
 
 [sub_resource type="Animation" id="Animation_jqelu"]
 length = 0.001
@@ -243,3 +244,8 @@ text = "Press Enter to try again
 Press esc for main menu"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2004293672]
+stream = ExtResource("3_jqelu")
+autoplay = true
+parameters/looping = true
