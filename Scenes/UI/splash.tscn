@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://416nq15rms7d" path="res://Scripts/UI/splash.gd" id="1_4yjx0"]
 [ext_resource type="Texture2D" uid="uid://h57qxwmb2x62" path="res://Assets/srudio_logo_v2.png" id="1_okthw"]
+[ext_resource type="AudioStream" uid="uid://cbdlbx4ibw7j4" path="res://Assets/Audios/japanese mood2.mp3" id="3_ut4j4"]
 
 [sub_resource type="Animation" id="Animation_4yjx0"]
 length = 0.001
@@ -40,6 +41,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_okthw"]
@@ -94,6 +107,18 @@ tracks/3/keys = {
 "args": [],
 "method": &"change_scene"
 }]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(11, 13),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -40.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4yjx0"]
@@ -161,3 +186,8 @@ theme_override_font_sizes/font_size = 42
 text = "MANI EBRAHIMI"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1729957294]
+stream = ExtResource("3_ut4j4")
+autoplay = true
+parameters/looping = true
