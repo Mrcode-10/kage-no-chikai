@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bagi2wa8i3yog" path="res://Assets/BackGround/1/Night/3.png" id="4_wqme5"]
 [ext_resource type="Texture2D" uid="uid://mblhwgxtr1ra" path="res://Assets/BackGround/1/Night/4.png" id="5_jewm6"]
 [ext_resource type="Texture2D" uid="uid://2ypycxh60pll" path="res://Assets/BackGround/1/Night/5.png" id="6_cejvf"]
+[ext_resource type="AudioStream" uid="uid://dq5ilykcmenl0" path="res://Assets/Audios/japanese chiptuneOFF8bit.mp3" id="9_lrjdf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_36iwh"]
 bg_color = Color(0.7019608, 0.14901961, 0.18039216, 1)
@@ -336,5 +337,10 @@ custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
 texture = SubResource("AtlasTexture_u7lva")
 flip_h = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1361718887]
+stream = ExtResource("9_lrjdf")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer5/ChangeControlerButton" to="." method="_on_change_controler_button_pressed"]
