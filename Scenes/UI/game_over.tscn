@@ -3,6 +3,175 @@
 [ext_resource type="Texture2D" uid="uid://c2psvhdr1hc05" path="res://Assets/skeleton_head.png" id="1_jxkuk"]
 [ext_resource type="Script" uid="uid://dhjwh158d33ud" path="res://Scripts/UI/game_over.gd" id="1_wpaxx"]
 
+[sub_resource type="Animation" id="Animation_jqelu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasModulate:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_73uea"]
+resource_name = "finish"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_scene_to_level1"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_aqsr4"]
+resource_name = "finish2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_scene_to_main_menu"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wpaxx"]
+resource_name = "first_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jqelu"]
+_data = {
+&"RESET": SubResource("Animation_jqelu"),
+&"finish": SubResource("Animation_73uea"),
+&"finish2": SubResource("Animation_aqsr4"),
+&"first_animation": SubResource("Animation_wpaxx")
+}
+
+[sub_resource type="Animation" id="Animation_w88jv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Label2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ckxb7"]
+resource_name = "animation"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Label2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_73uea"]
+_data = {
+&"RESET": SubResource("Animation_w88jv"),
+&"animation": SubResource("Animation_ckxb7")
+}
+
 [node name="GameOver" type="Control" unique_id=326908916]
 layout_mode = 3
 anchors_preset = 15
@@ -15,6 +184,16 @@ offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wpaxx")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1258219545]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=585119760]
+libraries/ = SubResource("AnimationLibrary_jqelu")
+autoplay = &"first_animation"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=2079194070]
+libraries/ = SubResource("AnimationLibrary_73uea")
+autoplay = &"animation"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2064773689]
 layout_mode = 1
@@ -40,11 +219,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=813395308]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
 texture = ExtResource("1_jxkuk")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=179952676]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Game Over"
@@ -55,9 +236,10 @@ custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=568717916]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Press Enter to try again
-press esc for main menu"
+Press esc for main menu"
 horizontal_alignment = 1
 vertical_alignment = 1
