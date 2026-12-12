@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cd1l6kgvfwope"]
 
+[ext_resource type="Script" uid="uid://bhbctpk3bws25" path="res://Scripts/level_1.gd" id="1_7hll7"]
 [ext_resource type="PackedScene" uid="uid://cf7ikvujn7ej1" path="res://Scenes/UI/hud.tscn" id="1_u5ghp"]
 [ext_resource type="Texture2D" uid="uid://dgks15ykiowe2" path="res://Assets/BackGround/Night/1.png" id="1_xgxfi"]
 [ext_resource type="Texture2D" uid="uid://dxxqr7g8y6ttt" path="res://Assets/BackGround/Night/2.png" id="2_5f3p6"]
@@ -478,6 +479,7 @@ size = Vector2(126.666504, 14.5833435)
 size = Vector2(126.666504, 14.5833435)
 
 [node name="level1" type="Node2D" unique_id=1817567490]
+script = ExtResource("1_7hll7")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=638419159]
 root_node = NodePath("../AnimatableBody2D")
@@ -550,7 +552,7 @@ tile_map_data = PackedByteArray("AAAAADcAAAAAAAEAAAAAACIAAAAAAAAAAAAAACMAAAAAAAE
 tile_set = SubResource("TileSet_gtiic")
 
 [node name="Player" parent="." unique_id=1467263905 node_paths=PackedStringArray("pause_menu_canvas_layer") instance=ExtResource("7_5f3p6")]
-position = Vector2(9187, 299)
+position = Vector2(192, 344)
 speed = 240.0
 pause_menu_file = ExtResource("9_afv7b")
 pause_menu_canvas_layer = NodePath("../PauseMenuCanvasLayer")
@@ -827,3 +829,85 @@ position = Vector2(1405, 8)
 
 [node name="Node2D40" type="Node2D" parent="ExplosionTargets" unique_id=1069069550 groups=["explosion_targets"]]
 position = Vector2(1437, 8)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1596922532]
+
+[node name="Label1" type="Label" parent="Node2D" unique_id=1991859625 groups=["level_labels"]]
+offset_left = 127.0
+offset_top = 588.0
+offset_right = 523.0
+offset_bottom = 623.0
+theme_override_font_sizes/font_size = 24
+text = "Use Left and Right Arrows to move"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Node2D" unique_id=897565555 groups=["level_labels"]]
+offset_left = 130.0
+offset_top = 631.0
+offset_right = 526.0
+offset_bottom = 666.0
+theme_override_font_sizes/font_size = 24
+text = "Press X to attack"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Node2D" unique_id=2139800520 groups=["level_labels"]]
+offset_left = 1594.0
+offset_top = 629.0
+offset_right = 1990.0
+offset_bottom = 664.0
+theme_override_font_sizes/font_size = 24
+text = "Press C to shoot your bow"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Node2D" unique_id=1723918287 groups=["level_labels"]]
+offset_left = 1586.0
+offset_top = 667.0
+offset_right = 1982.0
+offset_bottom = 702.0
+theme_override_font_sizes/font_size = 24
+text = "Press Z to jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Node2D" unique_id=1778178330]
+offset_left = 1505.0
+offset_top = 590.0
+offset_right = 2117.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 24
+text = "Jump over darts and kunai, or attack to deflect them"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="Node2D" unique_id=1348195184]
+offset_left = 3139.0
+offset_top = 675.0
+offset_right = 3535.0
+offset_bottom = 710.0
+theme_override_font_sizes/font_size = 24
+text = "Use your bow here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="Node2D" unique_id=1671998071]
+offset_left = 5420.0
+offset_top = 624.0
+offset_right = 5972.0
+offset_bottom = 659.0
+theme_override_font_sizes/font_size = 24
+text = "You can still jump just after leaving a ledge!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="Node2D" unique_id=5044452 groups=["level_labels"]]
+offset_left = 6221.0
+offset_top = 733.0
+offset_right = 6773.0
+offset_bottom = 768.0
+theme_override_font_sizes/font_size = 24
+text = "Press V to unleash a Power Attack"
+horizontal_alignment = 1
+vertical_alignment = 1
