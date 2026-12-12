@@ -1,0 +1,1238 @@
+[gd_scene format=3 uid="uid://bub7btxuqchn6"]
+
+[ext_resource type="Script" uid="uid://dkdca1obtn0qx" path="res://Scripts/Cutcem/cut_seen_1.gd" id="1_wspjo"]
+[ext_resource type="Shader" uid="uid://btvbpovcy30sj" path="res://Shaders/shader.gdshader" id="2_fl72s"]
+[ext_resource type="Texture2D" uid="uid://dr2amysf1alq7" path="res://Assets/Sprites/Samurai/Idle.png" id="3_21ghy"]
+[ext_resource type="Texture2D" uid="uid://b5fe8i82oml4t" path="res://Assets/Sprites/Samurai_Commander/Idle.png" id="4_44dg5"]
+[ext_resource type="Texture2D" uid="uid://b443abc66cpra" path="res://Assets/dialog.png" id="5_yxfhv"]
+[ext_resource type="Texture2D" uid="uid://bfp6ov0em21pw" path="res://Assets/Sprites/Samurai_Commander/Attack_1.png" id="6_m813r"]
+[ext_resource type="Texture2D" uid="uid://d3x52f8l4m63b" path="res://Assets/Sprites/Kunoichi/Idle.png" id="7_msan4"]
+[ext_resource type="Texture2D" uid="uid://jhqbe0rnww6" path="res://Assets/Sprites/Kunoichi/Eating.png" id="8_xlyvp"]
+[ext_resource type="Texture2D" uid="uid://g800xj6kwdp4" path="res://Assets/Sprites/Ninja_Peasant/Hurt.png" id="9_x08oj"]
+[ext_resource type="Texture2D" uid="uid://dmhmbmxj7eh5b" path="res://Assets/Sprites/Ninja_Monk/Jump.png" id="10_bw4l1"]
+[ext_resource type="Texture2D" uid="uid://badcxn18lk8sl" path="res://Assets/Sprites/Kunoichi/Attack_2.png" id="11_iq7xp"]
+[ext_resource type="Texture2D" uid="uid://b6sfi5pl3ijqy" path="res://Assets/Sprites/Kunoichi/Jump.png" id="12_hrrga"]
+[ext_resource type="Texture2D" uid="uid://c02f2u186cg1n" path="res://Assets/Sprites/Ninja_Monk/Attack_1.png" id="13_ej2fj"]
+[ext_resource type="Texture2D" uid="uid://sqgjaja6523w" path="res://Assets/Sprites/Ninja_Peasant/Attack_2.png" id="14_52v5j"]
+[ext_resource type="Texture2D" uid="uid://d1lscok3tldox" path="res://Assets/Sprites/Ninja_Monk/Hurt.png" id="15_4hhiq"]
+[ext_resource type="Texture2D" uid="uid://d3xb4lgwc47xx" path="res://Assets/Sprites/Ninja_Peasant/Dead.png" id="16_l65oo"]
+[ext_resource type="Texture2D" uid="uid://dduhh5f2ahxc8" path="res://Assets/Sprites/Ninja_Monk/Dead.png" id="17_eybwl"]
+[ext_resource type="Texture2D" uid="uid://dhdwy33ugg184" path="res://Assets/Sprites/Kunoichi/Dead.png" id="18_hhb78"]
+[ext_resource type="Texture2D" uid="uid://b5kjww0s2erg8" path="res://Assets/Sprites/Samurai_Archer/Dead.png" id="19_l4r4s"]
+[ext_resource type="Texture2D" uid="uid://cp4ol3jb7077x" path="res://Assets/Sprites/Samurai/Walk.png" id="20_waklm"]
+[ext_resource type="Texture2D" uid="uid://bs4oiivimq5j5" path="res://Assets/Sprites/enter_button.png" id="21_4p8ol"]
+[ext_resource type="Texture2D" uid="uid://db5x64tjw3eg7" path="res://Assets/Sprites/esc_button.png" id="22_jkjsa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pwe8y"]
+shader = ExtResource("2_fl72s")
+
+[sub_resource type="Animation" id="Animation_lo3hw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s5a4u"]
+resource_name = "animation"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.49411765), Color(1, 1, 1, 0.49411765), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_60a20"]
+_data = {
+&"RESET": SubResource("Animation_lo3hw"),
+&"animation": SubResource("Animation_s5a4u")
+}
+
+[sub_resource type="Animation" id="Animation_uqjby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1400, 45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2/ColorRect4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1007, -800)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect2/ColorRect5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1400, 567)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect2/ColorRect6:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1000, 1400)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ColorRect3/ColorRect3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3187, 35)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ColorRect3/ColorRect5:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3187, 567)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ColorRect3/ColorRect4:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-980, -805)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ColorRect3/ColorRect6:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-980, 1461)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ColorRect3:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1987, 5)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("ColorRect4/ColorRect3:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3906, -800)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("ColorRect4/ColorRect4:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1803, 40)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("ColorRect4/ColorRect5:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3906, 1400)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("ColorRect4/ColorRect6:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1803, 572)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasModulate:color")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f6yih"]
+resource_name = "animation1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1400, 45), Vector2(97, 48)]
+}
+
+[sub_resource type="Animation" id="Animation_6o52o"]
+resource_name = "animation10"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect4/ColorRect4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1803, 40), Vector2(-2983, 40)]
+}
+
+[sub_resource type="Animation" id="Animation_g4fao"]
+resource_name = "animation11"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect4/ColorRect5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3906, 1400), Vector2(-3906, 572)]
+}
+
+[sub_resource type="Animation" id="Animation_rt51b"]
+resource_name = "animation13"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_scene"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_l2iqs"]
+resource_name = "animation2"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1007, -800), Vector2(1003, 45)]
+}
+
+[sub_resource type="Animation" id="Animation_eiko6"]
+resource_name = "animation3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1400, 567), Vector2(100, 567)]
+}
+
+[sub_resource type="Animation" id="Animation_qd6cc"]
+resource_name = "animation4"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect6:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1000, 1400), Vector2(1007, 566)]
+}
+
+[sub_resource type="Animation" id="Animation_ub0vc"]
+resource_name = "animation5"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1418)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect3/ColorRect3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3187, 35), Vector2(-1890, 35)]
+}
+
+[sub_resource type="Animation" id="Animation_7i0sx"]
+resource_name = "animation6"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3/ColorRect5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3187, 567), Vector2(-1887, 562)]
+}
+
+[sub_resource type="Animation" id="Animation_0rknk"]
+resource_name = "animation7"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3/ColorRect4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-980, -805), Vector2(-980, 35)]
+}
+
+[sub_resource type="Animation" id="Animation_js54t"]
+resource_name = "animation8"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3/ColorRect6:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-980, 1461), Vector2(-980, 567)]
+}
+
+[sub_resource type="Animation" id="Animation_kxmj8"]
+resource_name = "animation9"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1987, 5), Vector2(2000, -1200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect4/ColorRect3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3906, -800), Vector2(-3906, 40)]
+}
+
+[sub_resource type="Animation" id="Animation_rbblb"]
+resource_name = "animtion12"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect4/ColorRect6:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1803, 572), Vector2(-2983, 572)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uqjby"]
+_data = {
+&"RESET": SubResource("Animation_uqjby"),
+&"animation1": SubResource("Animation_f6yih"),
+&"animation10": SubResource("Animation_6o52o"),
+&"animation11": SubResource("Animation_g4fao"),
+&"animation13": SubResource("Animation_rt51b"),
+&"animation2": SubResource("Animation_l2iqs"),
+&"animation3": SubResource("Animation_eiko6"),
+&"animation4": SubResource("Animation_qd6cc"),
+&"animation5": SubResource("Animation_ub0vc"),
+&"animation6": SubResource("Animation_7i0sx"),
+&"animation7": SubResource("Animation_0rknk"),
+&"animation8": SubResource("Animation_js54t"),
+&"animation9": SubResource("Animation_kxmj8"),
+&"animtion12": SubResource("Animation_rbblb")
+}
+
+[node name="IntroAnimation" type="Node2D" unique_id=1458641180]
+script = ExtResource("1_wspjo")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1520074047]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=552732273]
+offset_left = -743.0
+offset_top = -647.0
+offset_right = 13801.0
+offset_bottom = 2125.0
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=487739104]
+offset_right = 1922.0
+offset_bottom = 1076.9934
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="ColorRect2" unique_id=985588381]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.7788762
+anchor_top = -0.0027855153
+anchor_right = -0.7788762
+anchor_bottom = -0.0027855153
+offset_left = 97.0
+offset_top = 47.99998
+offset_right = 897.0
+offset_bottom = 548.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect2/ColorRect3" unique_id=303961069]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(260, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("3_21ghy")
+region_enabled = true
+region_rect = Rect2(231.50082, 0, 120.245636, 128)
+
+[node name="Sprite2D2" type="Sprite2D" parent="ColorRect2/ColorRect3" unique_id=1823148206]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(594, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("4_44dg5")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(255.54291, 0, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect3" unique_id=1362630176]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(243.19774, 241.58493)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label" type="Label" parent="ColorRect2/ColorRect3" unique_id=1909891032]
+custom_minimum_size = Vector2(300, 200)
+custom_maximum_size = Vector2(300, 200)
+layout_mode = 0
+offset_left = 99.19774
+offset_top = 123.58493
+offset_right = 399.19775
+offset_bottom = 323.58493
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "The Emperor’s decree has fallen… Kenshin has been chosen as the next Shogun."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect4" type="ColorRect" parent="ColorRect2" unique_id=1527801198]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0020811656
+anchor_top = -0.7845868
+anchor_right = 0.0020811656
+anchor_bottom = -0.7845868
+offset_left = 1003.0
+offset_top = 44.994812
+offset_right = 1803.0
+offset_bottom = 544.9948
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=1759789648]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(213, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("3_21ghy")
+region_enabled = true
+region_rect = Rect2(231.50082, 0, 120.245636, 128)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=500328809]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(560, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("4_44dg5")
+region_enabled = true
+region_rect = Rect2(255.54291, 0, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=853837970]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(541.00006, 165)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect4" unique_id=29510979]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 0
+offset_left = 333.0
+offset_top = 24.0
+offset_right = 733.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "This is madness! I am stronger… I am superior in every way! Yet he turns his back on our clan’s honor—tainting our bloodline by marrying a shinobi rat!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect5" type="ColorRect" parent="ColorRect2" unique_id=1405514645]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.78043705
+anchor_right = -0.78043705
+offset_left = 100.0
+offset_top = 567.0
+offset_right = 900.0
+offset_bottom = 1067.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect5" unique_id=736231513]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(375, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("6_m813r")
+region_enabled = true
+region_rect = Rect2(0.09580994, 0.6010437, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect5" unique_id=13510586]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(356.0989, 208.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect5" unique_id=120492200]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 0
+offset_left = 148.09885
+offset_top = 67.54248
+offset_right = 548.0989
+offset_bottom = 307.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Kenshin… You stripped away my birthright. In return, I will tear away the one thing you hold dearest."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect6" type="ColorRect" parent="ColorRect2" unique_id=789401774]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0036420396
+anchor_top = 0.77437323
+anchor_right = -0.0036420396
+anchor_bottom = 0.77437323
+offset_left = 1007.0
+offset_top = 566.0051
+offset_right = 1807.0
+offset_bottom = 1066.0051
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect6" unique_id=123399459]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(374, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("7_msan4")
+region_enabled = true
+region_rect = Rect2(0.09580994, 0.6010437, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect6" unique_id=2386505]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(366.0989, 222.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect6" unique_id=1924531598]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 0
+offset_left = 158.09885
+offset_top = 81.54248
+offset_right = 558.0989
+offset_bottom = 321.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "The wind carries a strange silence today… Come back safely, Kenshin. My heart is heavy with an ill omen."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1812575904]
+offset_left = 1987.0
+offset_top = 5.0
+offset_right = 3909.0
+offset_bottom = 1082.0
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="ColorRect3" unique_id=719974829]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -3187.0
+offset_top = 35.0
+offset_right = -2387.0
+offset_bottom = 535.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect3/ColorRect3" unique_id=509909128]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(366, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("8_xlyvp")
+region_enabled = true
+region_rect = Rect2(672.33154, 1.0648041, 65.88272, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect3/ColorRect3" unique_id=1880604246]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(349.19775, 246.58493)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label" type="Label" parent="ColorRect3/ColorRect3" unique_id=231888737]
+custom_minimum_size = Vector2(400, 200)
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 0
+offset_left = 147.0
+offset_top = 129.0
+offset_right = 547.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "The wind carries a strange silence today… Come back safely, Kenshin. My heart is heavy with an ill omen."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect4" type="ColorRect" parent="ColorRect3" unique_id=923271512]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -980.0
+offset_top = -805.0
+offset_right = -180.0
+offset_bottom = -305.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect3/ColorRect4" unique_id=908064202]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(500, 405)
+scale = Vector2(2, 2)
+texture = ExtResource("9_x08oj")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(93, -1, 98, 95)
+
+[node name="Sprite2D6" type="Sprite2D" parent="ColorRect3/ColorRect4" unique_id=593005175]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(328, 382)
+scale = Vector2(2, 2)
+texture = ExtResource("10_bw4l1")
+region_enabled = true
+region_rect = Rect2(301, 0, 84, 95)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect3/ColorRect4" unique_id=1830903328]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(423, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("11_iq7xp")
+region_enabled = true
+region_rect = Rect2(272, -1, 120.245636, 128)
+
+[node name="ColorRect5" type="ColorRect" parent="ColorRect3" unique_id=1785488190]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -3187.0
+offset_top = 567.0
+offset_right = -2387.0
+offset_bottom = 1067.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect3/ColorRect5" unique_id=1111370036]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(375, 235)
+scale = Vector2(2, 2)
+texture = ExtResource("12_hrrga")
+region_enabled = true
+region_rect = Rect2(638.5981, -3.2641907, 120.245636, 128)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect3/ColorRect5" unique_id=295202611]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(268, 403)
+scale = Vector2(2, 2)
+texture = ExtResource("13_ej2fj")
+region_enabled = true
+region_rect = Rect2(195.77911, -0.74733734, 91.95798, 96.912605)
+
+[node name="Sprite2D6" type="Sprite2D" parent="ColorRect3/ColorRect5" unique_id=180706330]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(456, 404)
+scale = Vector2(2, 2)
+texture = ExtResource("14_52v5j")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(304, 0, 80, 97)
+
+[node name="ColorRect6" type="ColorRect" parent="ColorRect3" unique_id=2122181075]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -980.0
+offset_top = 1461.0
+offset_right = -180.0
+offset_bottom = 1961.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect3/ColorRect6" unique_id=988275242]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(253, 403)
+scale = Vector2(2, 2)
+texture = ExtResource("15_4hhiq")
+region_enabled = true
+region_rect = Rect2(199, -1, 67, 97)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect3/ColorRect6" unique_id=817379647]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(539, 434)
+scale = Vector2(2, 2)
+texture = ExtResource("16_l65oo")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(300, 30, 84, 66)
+
+[node name="Sprite2D6" type="Sprite2D" parent="ColorRect3/ColorRect6" unique_id=1891591464]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(337, 373)
+scale = Vector2(2, 2)
+texture = ExtResource("11_iq7xp")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(657, 2, 120.245605, 127)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect3/ColorRect6" unique_id=1450106036]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(352.19775, 237.58493)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label" type="Label" parent="ColorRect3/ColorRect6" unique_id=1699990378]
+custom_minimum_size = Vector2(440, 200)
+custom_maximum_size = Vector2(440, 200)
+layout_mode = 0
+offset_left = 135.0
+offset_top = 127.0
+offset_right = 575.0
+offset_bottom = 327.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Cowards! How dare you trespass into this domain?! Drawing blades against an unarmed woman… Is this what remains of your so-called honor?!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=555885991]
+offset_left = 4003.0
+offset_right = 5925.0
+offset_bottom = 1077.0
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="ColorRect4" unique_id=1294440480]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -3906.0
+offset_top = -800.0
+offset_right = -3106.0
+offset_bottom = -300.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect4/ColorRect3" unique_id=632228179]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(251, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("7_msan4")
+region_enabled = true
+region_rect = Rect2(274, 1, 84, 128)
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect4/ColorRect3" unique_id=1537287448]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(595, 403)
+scale = Vector2(2, 2)
+texture = ExtResource("16_l65oo")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(301, -1, 84, 97)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect4/ColorRect3" unique_id=1885269436]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(356, 408)
+scale = Vector2(2, 2)
+texture = ExtResource("17_eybwl")
+region_enabled = true
+region_rect = Rect2(402, 4, 78, 92)
+
+[node name="Sprite2D2" type="Sprite2D" parent="ColorRect4/ColorRect3" unique_id=40605000]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(554, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("4_44dg5")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(255.54291, 0, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect4/ColorRect3" unique_id=1958085844]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(244, 247)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label" type="Label" parent="ColorRect4/ColorRect3" unique_id=305633441]
+custom_minimum_size = Vector2(440, 200)
+custom_maximum_size = Vector2(440, 200)
+layout_mode = 0
+offset_left = 31.0
+offset_top = 130.0
+offset_right = 471.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "You…?! All this bloodshed for a mere title?! To betray the one who called you brother and trusted you with his life… How truly wretched you are!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect4" type="ColorRect" parent="ColorRect4" unique_id=1587756654]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -1803.0
+offset_top = 40.0
+offset_right = -1003.0
+offset_bottom = 540.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect4/ColorRect4" unique_id=531357439]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(466, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("18_hhb78")
+region_enabled = true
+region_rect = Rect2(528, 0, 112.245636, 128)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect4/ColorRect4" unique_id=1218295542]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(259, 369)
+scale = Vector2(2, 2)
+texture = ExtResource("6_m813r")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(394, -3, 120.245605, 131)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect4/ColorRect4" unique_id=73489223]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(259.09918, 167.54247)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect4/ColorRect4" unique_id=143067762]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 27.0
+offset_right = 472.0
+offset_bottom = 267.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Power is a game far beyond your understanding, little girl… Sleep now. Forever."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect5" type="ColorRect" parent="ColorRect4" unique_id=872249897]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -3906.0
+offset_top = 1400.0
+offset_right = -3106.0
+offset_bottom = 1900.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect4/ColorRect5" unique_id=1591998419]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(250, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("19_l4r4s")
+region_enabled = true
+region_rect = Rect2(256, 0, 120.245636, 128)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect4/ColorRect5" unique_id=1817734869]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(508, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("20_waklm")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0.09580994, 0.6010437, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect4/ColorRect5" unique_id=49737786]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(499.59918, 184.0425)
+scale = Vector2(18.787428, 14.690153)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect4/ColorRect5" unique_id=90605998]
+custom_minimum_size = Vector2(440, 240)
+custom_maximum_size = Vector2(440, 240)
+layout_mode = 0
+offset_left = 275.99997
+offset_top = 46.0
+offset_right = 716.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Lord Kenshin… Tragedy has struck. Our men arrived too late… your wife has fallen. We found a torn crest of the Commander’s banner in her cold grasp. There is no doubt… it was him."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect6" type="ColorRect" parent="ColorRect4" unique_id=1545258173]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = -1803.0
+offset_top = 572.0
+offset_right = -1003.0
+offset_bottom = 1072.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect4/ColorRect6" unique_id=220642922]
+material = SubResource("ShaderMaterial_pwe8y")
+position = Vector2(364, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("19_l4r4s")
+region_enabled = true
+region_rect = Rect2(264, 0, 120.245636, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect4/ColorRect6" unique_id=1695145873]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(365.0989, 212.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("5_yxfhv")
+
+[node name="Label2" type="Label" parent="ColorRect4/ColorRect6" unique_id=270297130]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 0
+offset_left = 157.09885
+offset_top = 71.54248
+offset_right = 557.0989
+offset_bottom = 311.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "He took the light of my entire world… By my blade, he will pay for this treason… in blood!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=224458621]
+libraries/ = SubResource("AnimationLibrary_60a20")
+autoplay = &"animation"
+
+[node name="MangaAnimationPlayer" type="AnimationPlayer" parent="." unique_id=101271211]
+libraries/ = SubResource("AnimationLibrary_uqjby")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1319040514]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1185872101]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=556029573]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=360483125]
+custom_minimum_size = Vector2(720, 200)
+custom_maximum_size = Vector2(720, 200)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -664.0
+offset_top = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MarginContainer" unique_id=1142711256]
+layout_mode = 2
+color = Color(0.15199637, 0.15199634, 0.15199634, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=1687432037]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer" unique_id=335946169]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer" unique_id=1426052412]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=202638554]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Press "
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=982571557]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=2007553006]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("21_4p8ol")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=1799577007]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "to Proceed..."
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1520156980]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(720, 200)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -296.0
+offset_right = 760.0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MarginContainer2" unique_id=1250773650]
+layout_mode = 2
+color = Color(0.15199637, 0.15199634, 0.15199634, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer2" unique_id=1677628658]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer" unique_id=1307077109]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer" unique_id=1054041761]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=135671537]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Press"
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=326504587]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=298362140]
+custom_minimum_size = Vector2(140, 140)
+custom_maximum_size = Vector2(140, 140)
+layout_mode = 2
+texture = ExtResource("22_jkjsa")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=1316250598]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "to Enter Battle"
