@@ -25,6 +25,7 @@ enum State {
 @export var explosion_one : PackedScene
 @export var explosion_two : PackedScene
 @export var explosion_change : float = 0
+@export var is_invulnerable_or_dead_time : float = 0.5
 var explosion_targets : Array[Node]
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
@@ -41,6 +42,7 @@ var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
 var hp_tween : Tween
+@onready var is_invulnerable_or_dead_timer : Timer = $Timers/IsInvulnerableOrDeadTimer
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape : CollisionShape2D = $CollisionShape2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodees/RayCastLeft
@@ -133,7 +135,15 @@ func _ready() -> void:
 		attack_to_right_area.body_entered.connect(_on_attack_right_area_body_entered)
 	if not attack_to_right_area.body_exited.is_connected(_on_attack_right_area_body_exited):
 		attack_to_right_area.body_exited.connect(_on_attack_right_area_body_exited)
+
+
+	# is_invulnerable_or_dead_timer handle
+	if not is_invulnerable_or_dead_timer.timeout.is_connected(_on_is_invulnerable_or_dead_timer_timeout):
+		is_invulnerable_or_dead_timer.timeout.connect(_on_is_invulnerable_or_dead_timer_timeout)
 	
+	is_invulnerable_or_dead_timer.one_shot = true
+	is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
+
 	_check_chance()
 #------------------------------- Player Movement
 
@@ -198,7 +208,8 @@ func change_direction() -> void:
 func change_state(new_state : State) -> void:
 	if new_state != state and state != State.DEATH :
 		if state == State.HURT and new_state != State.DEATH :
-			is_invulnerable_or_dead = false
+			#is_invulnerable_or_dead = false
+			pass
 		state = new_state
 		match state :
 			State.IDLE :
@@ -323,6 +334,8 @@ func take_damage_for_enemy(damage_number:float) -> void :
 	if OS.is_debug_build():
 		print("Enemy 3 get damage from player : enemy side")
 	# DEBUG END
+	if is_invulnerable_or_dead and not is_dead:
+		change_state(State.PROTECT)
 	if not is_invulnerable_or_dead and not is_dead:
 		if protect() :
 			return
@@ -339,6 +352,9 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		else :
 			finish_attack()
 			change_state(State.HURT)
+		if is_invulnerable_or_dead_timer.is_stopped():
+			is_invulnerable_or_dead_timer.start()
+			print_debug("boss is_invulnerable_or_dead_timer start ")
 		is_invulnerable_or_dead = true
 
 func death() -> void :
@@ -356,13 +372,14 @@ func death() -> void :
 #---------------------------- Animation Sprite Handle
 func animation_finished() -> void :
 	if animated_sprite.animation == "hurt" :
-		is_invulnerable_or_dead = false
+		#is_invulnerable_or_dead = false
 		if can_attack :
 			attack_timer.start()
 		change_state(State.RUN)
 		update_animation()
 	elif animated_sprite.animation == "death" :
-		queue_free()
+		await get_tree().create_timer(1).timeout
+		get_tree().change_scene_to_file("res://Scenes/Animation/outro_animation.tscn")
 	elif animated_sprite.animation == "attack" :
 		change_state(State.IDLE)
 		update_animation()
@@ -591,18 +608,26 @@ func change_explosion_chance() -> void:
 	if health > 160 and health <= 200 :
 		explosion_change = 0.2
 		protect_change_number = 0.5
+		is_invulnerable_or_dead_time = 1
+		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 		
 	elif health <= 160 and health > 120 :
 		explosion_change = 0.4
 		protect_change_number = 0.6
+		is_invulnerable_or_dead_time = 2
+		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 	
 	elif health <= 120 and health > 80 :
 		explosion_change = 0.5
 		protect_change_number = 0.65
+		is_invulnerable_or_dead_time = 3
+		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 	
 	elif health <= 80 :
 		explosion_change = 0.6
 		protect_change_number = 0.7
+		is_invulnerable_or_dead_time = 4
+		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 
 func explosion_begin() -> void:
 	if explosion_targets and explosion_check_chance():
@@ -622,3 +647,7 @@ func hp_animation() -> void:
 	hp_tween.tween_property(
 		hp_bar , "value" , (health / max_health) * 100, hp_animation_duration
 	)
+
+#--------------------------------------- Is Invulnerable Or Dead Timer Handle
+func _on_is_invulnerable_or_dead_timer_timeout() -> void:
+	is_invulnerable_or_dead = false
