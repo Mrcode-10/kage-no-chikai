@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bu4s3ujveruu3" path="res://Assets/Transporter2.png" id="16_3628d"]
 [ext_resource type="PackedScene" uid="uid://rxuqlq03fm4g" path="res://Scenes/Objects/explosion2.tscn" id="17_31phq"]
 [ext_resource type="PackedScene" uid="uid://dcgxhtvo1be2" path="res://Scenes/Objects/explosion.tscn" id="18_7hll7"]
+[ext_resource type="AudioStream" uid="uid://5e6e3tsiy6hb" path="res://Assets/Audios/omatsuri techno.mp3" id="20_fayjm"]
 
 [sub_resource type="Animation" id="Animation_3628d"]
 length = 0.001
@@ -911,3 +912,8 @@ theme_override_font_sizes/font_size = 24
 text = "Press V to unleash a Power Attack"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=952073587]
+stream = ExtResource("20_fayjm")
+autoplay = true
+parameters/looping = true
