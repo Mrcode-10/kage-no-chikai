@@ -1,7 +1,7 @@
 extends Control
 
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
-const skip_time : float = 3.0
+const skip_time : float = 2.0
 
 func change_scene() -> void:
 	get_tree().change_scene_to_file("res://Scenes/UI/main_menu.tscn")
