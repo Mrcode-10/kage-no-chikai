@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dhyaag8e7lsa1"]
+
+[ext_resource type="Script" uid="uid://c5bsihiwihows" path="res://Scripts/Objects/rice_heal.gd" id="1_k4yty"]
+[ext_resource type="Texture2D" uid="uid://cdf00mtjx4g2j" path="res://Assets/Sprites/rice.png" id="1_ollea"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wtqmy"]
+radius = 17.0
+height = 34.0
+
+[node name="Area2D" type="Area2D" unique_id=555479551]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_k4yty")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=162747658]
+texture = ExtResource("1_ollea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961162750]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_wtqmy")
