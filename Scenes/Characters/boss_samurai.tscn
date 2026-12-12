@@ -462,6 +462,10 @@ shape = SubResource("RectangleShape2D_q7l6p")
 
 [node name="Timers" type="Node" parent="." unique_id=392236000]
 
+[node name="IsInvulnerableOrDeadTimer" type="Timer" parent="Timers" unique_id=1770608330]
+wait_time = 10.0
+one_shot = true
+
 [node name="AttackTimer" type="Timer" parent="Timers" unique_id=1400575950]
 
 [node name="DamageTimer" type="Timer" parent="Timers" unique_id=501163622]
@@ -513,3 +517,5 @@ offset_top = -72.666664
 offset_right = 107.99999
 offset_bottom = -52.666664
 show_percentage = false
+
+[connection signal="timeout" from="Timers/IsInvulnerableOrDeadTimer" to="." method="_on_is_invulnerable_or_dead_timer_timeout"]
