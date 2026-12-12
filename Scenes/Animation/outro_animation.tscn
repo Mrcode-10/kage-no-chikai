@@ -1,0 +1,904 @@
+[gd_scene format=3 uid="uid://0mbirrvjsp0o"]
+
+[ext_resource type="Script" uid="uid://cgnxf6y8j8yu4" path="res://Scripts/Cutcem/outro_animation.gd" id="1_prlxg"]
+[ext_resource type="Texture2D" uid="uid://b5kjww0s2erg8" path="res://Assets/Sprites/Samurai_Archer/Dead.png" id="2_prlxg"]
+[ext_resource type="Texture2D" uid="uid://dhdwy33ugg184" path="res://Assets/Sprites/Kunoichi/Dead.png" id="4_s0oev"]
+[ext_resource type="Texture2D" uid="uid://b443abc66cpra" path="res://Assets/dialog.png" id="4_yjgem"]
+[ext_resource type="Texture2D" uid="uid://d3x52f8l4m63b" path="res://Assets/Sprites/Kunoichi/Idle.png" id="6_cgmy8"]
+[ext_resource type="Texture2D" uid="uid://caeb7ae3fkwl8" path="res://Assets/Sprites/Samurai_Archer/Run.png" id="6_ovkrd"]
+[ext_resource type="Shader" uid="uid://0olajcqnxtek" path="res://Shaders/outro_animation.gdshader" id="6_prlxg"]
+[ext_resource type="Texture2D" uid="uid://bs4oiivimq5j5" path="res://Assets/Sprites/enter_button.png" id="7_mik3g"]
+[ext_resource type="Texture2D" uid="uid://yny73nvkqlsv" path="res://Assets/Sprites/Samurai_Archer/Idle.png" id="7_t3ko6"]
+[ext_resource type="Texture2D" uid="uid://db5x64tjw3eg7" path="res://Assets/Sprites/esc_button.png" id="8_gr7rs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ruonr"]
+shader = ExtResource("6_prlxg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3ko6"]
+shader = ExtResource("6_prlxg")
+
+[sub_resource type="Animation" id="Animation_v015s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1400, 45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2/ColorRect4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1007, -800)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect2/ColorRect5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1400, 567)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect2/ColorRect6:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1000, 1400)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect2/ColorRect7:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-864, -539)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ColorRect2/ColorRect8:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2023, -536)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ColorRect2/ColorRect9:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, 1143)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasModulate:color")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yjgem"]
+resource_name = "animation1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1400, 45), Vector2(97, 48)]
+}
+
+[sub_resource type="Animation" id="Animation_cgmy8"]
+resource_name = "animation2"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1007, -800), Vector2(1003, 45)]
+}
+
+[sub_resource type="Animation" id="Animation_mik3g"]
+resource_name = "animation3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1400, 567), Vector2(100, 567)]
+}
+
+[sub_resource type="Animation" id="Animation_gr7rs"]
+resource_name = "animation4"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect6:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1000, 1400), Vector2(1007, 566)]
+}
+
+[sub_resource type="Animation" id="Animation_ruonr"]
+resource_name = "animation5"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(97, 48), Vector2(2313, 48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2/ColorRect4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1003, 45), Vector2(3219, 45)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect2/ColorRect5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(100, 567), Vector2(2316, 567)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect2/ColorRect6:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1007, 566), Vector2(3223, 566)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect2/ColorRect7:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-864, -539), Vector2(144, 50)]
+}
+
+[sub_resource type="Animation" id="Animation_3tkn4"]
+resource_name = "animation6"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect8:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2023, -536), Vector2(983, 50)]
+}
+
+[sub_resource type="Animation" id="Animation_avxcm"]
+resource_name = "animation7"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2/ColorRect9:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(576, 1143), Vector2(576, 567)]
+}
+
+[sub_resource type="Animation" id="Animation_fmacc"]
+resource_name = "animation8"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_scene"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v015s"]
+_data = {
+&"RESET": SubResource("Animation_v015s"),
+&"animation1": SubResource("Animation_yjgem"),
+&"animation2": SubResource("Animation_cgmy8"),
+&"animation3": SubResource("Animation_mik3g"),
+&"animation4": SubResource("Animation_gr7rs"),
+&"animation5": SubResource("Animation_ruonr"),
+&"animation6": SubResource("Animation_3tkn4"),
+&"animation7": SubResource("Animation_avxcm"),
+&"animation8": SubResource("Animation_fmacc")
+}
+
+[sub_resource type="Animation" id="Animation_t3ko6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_prlxg"]
+resource_name = "animation"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.49411765), Color(1, 1, 1, 0.49411765), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yjgem"]
+_data = {
+&"RESET": SubResource("Animation_t3ko6"),
+&"animation": SubResource("Animation_prlxg")
+}
+
+[node name="OutroAnimation" type="Node2D" unique_id=731125360]
+script = ExtResource("1_prlxg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1366235868]
+offset_left = -743.0
+offset_top = -647.0
+offset_right = 13801.0
+offset_bottom = 2125.0
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=703470606]
+offset_right = 1922.0
+offset_bottom = 1076.9934
+color = Color(0.050980393, 0.05490196, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="ColorRect2" unique_id=688564756]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.4562955
+anchor_top = -0.0027855323
+anchor_right = 1.4562955
+anchor_bottom = -0.0027855323
+offset_left = -4199.0
+offset_top = 48.0
+offset_right = -3399.0
+offset_bottom = 548.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect2/ColorRect3" unique_id=563515552]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(360, 418)
+scale = Vector2(2, 2)
+texture = ExtResource("2_prlxg")
+region_enabled = true
+region_rect = Rect2(272, 48, 104, 80)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect3" unique_id=193983140]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(364.19775, 250.58493)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("4_yjgem")
+
+[node name="Label" type="Label" parent="ColorRect2/ColorRect3" unique_id=856978601]
+custom_minimum_size = Vector2(400, 200)
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.078502804
+anchor_top = 0.02083014
+anchor_right = 0.2035028
+anchor_bottom = 0.02083014
+offset_left = 99.19774
+offset_top = 123.58493
+offset_right = 399.19775
+offset_bottom = 323.58493
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "To hell with that title… Without my wife, the light of my life, I have nothing left to live for."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect4" type="ColorRect" parent="ColorRect2" unique_id=66466469]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.237253
+anchor_top = -0.78458685
+anchor_right = 2.237253
+anchor_bottom = -0.78458685
+offset_left = -3293.0
+offset_top = 44.994873
+offset_right = -2493.0
+offset_bottom = 544.9949
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=640862303]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(324, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("2_prlxg")
+region_enabled = true
+region_rect = Rect2(272, 0, 104, 128)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=11252483]
+modulate = Color(1, 1, 1, 0.6156863)
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(514, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("4_s0oev")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(280, 0, 72, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect4" unique_id=293601088]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(485.09894, 252.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("4_yjgem")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect4" unique_id=116920677]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0698764
+anchor_top = 0.17508496
+anchor_right = -0.0698764
+anchor_bottom = 0.17508496
+offset_left = 333.0
+offset_top = 24.0
+offset_right = 733.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Who gave you permission to surrender? Do not cast your hope away."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect5" type="ColorRect" parent="ColorRect2" unique_id=1509859238]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.4547347
+anchor_right = 1.4547347
+offset_left = -4196.0
+offset_top = 567.0
+offset_right = -3396.0
+offset_bottom = 1067.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect5" unique_id=1531324447]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(324.0989, 232.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("4_yjgem")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect5" unique_id=686667367]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.04
+anchor_top = 0.048
+anchor_right = -0.04
+anchor_bottom = 0.048
+offset_left = 148.09885
+offset_top = 67.54248
+offset_right = 548.0989
+offset_bottom = 307.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "My love…? That’s impossible. You… you’re dead."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect5" unique_id=540553820]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(324, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("2_prlxg")
+region_enabled = true
+region_rect = Rect2(272, 0, 104, 128)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect2/ColorRect5" unique_id=1674927911]
+modulate = Color(1, 1, 1, 0.6156863)
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(514, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("4_s0oev")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(280, 0, 72, 128)
+
+[node name="ColorRect6" type="ColorRect" parent="ColorRect2" unique_id=1411555705]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.2315297
+anchor_top = 0.77437323
+anchor_right = 2.2315297
+anchor_bottom = 0.77437323
+offset_left = -3289.0
+offset_top = 566.0051
+offset_right = -2489.0
+offset_bottom = 1066.0051
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect6" unique_id=1787573853]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(502.0989, 222.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("4_yjgem")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect6" unique_id=2028727290]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1798764
+anchor_top = 0.00091503904
+anchor_right = 0.1798764
+anchor_bottom = 0.00091503904
+offset_left = 158.09885
+offset_top = 81.54248
+offset_right = 558.0989
+offset_bottom = 321.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "Yes, I am gone. But our dreams are not. You must build the nation we always envisioned. You have no right to fall here… because now, my dreams belong to you."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect6" unique_id=1597672143]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(324, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("2_prlxg")
+region_enabled = true
+region_rect = Rect2(272, 0, 104, 128)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect2/ColorRect6" unique_id=1860036752]
+modulate = Color(1, 1, 1, 0.6156863)
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(514, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("6_cgmy8")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(536, 0, 72, 128)
+
+[node name="ColorRect7" type="ColorRect" parent="ColorRect2" unique_id=1256088737]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.557232
+anchor_top = 0.62117374
+anchor_right = 0.557232
+anchor_bottom = 0.62117374
+offset_left = -1935.0
+offset_top = -1208.0
+offset_right = -1135.0
+offset_bottom = -708.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect7" unique_id=628901968]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(508.19775, 250.58493)
+scale = Vector2(15.887359, 10.599058)
+texture = ExtResource("4_yjgem")
+
+[node name="Label" type="Label" parent="ColorRect2/ColorRect7" unique_id=520524223]
+custom_minimum_size = Vector2(400, 200)
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25850284
+anchor_top = 0.02083014
+anchor_right = 0.3835028
+anchor_bottom = 0.02083014
+offset_left = 99.19774
+offset_top = 123.58493
+offset_right = 399.19775
+offset_bottom = 323.58493
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "We will meet again… Farewell, my beloved husband"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect7" unique_id=50268161]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(324, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("2_prlxg")
+region_enabled = true
+region_rect = Rect2(272, 0, 104, 128)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect7" unique_id=94790684]
+modulate = Color(1, 1, 1, 0.6156863)
+material = SubResource("ShaderMaterial_t3ko6")
+position = Vector2(514, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("6_cgmy8")
+region_enabled = true
+region_rect = Rect2(280, 0, 72, 128)
+
+[node name="ColorRect8" type="ColorRect" parent="ColorRect2" unique_id=196269870]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.010405859
+anchor_top = 0.032502696
+anchor_right = -0.010405827
+anchor_bottom = 0.032502696
+offset_left = 2043.0
+offset_top = -571.0052
+offset_right = 2843.0
+offset_bottom = -71.00519
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect8" unique_id=1658056928]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(324, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("6_ovkrd")
+region_enabled = true
+region_rect = Rect2(256, 0, 104, 128)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect2/ColorRect8" unique_id=865216210]
+modulate = Color(1, 1, 1, 0.27450982)
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(514, 371)
+scale = Vector2(2, 2)
+texture = ExtResource("6_cgmy8")
+region_enabled = true
+region_rect = Rect2(280, 0, 72, 128)
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect8" unique_id=543145846]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(325.09894, 204.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("4_yjgem")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect8" unique_id=1933607495]
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.2698764
+anchor_top = 0.07908496
+anchor_right = -0.2698764
+anchor_bottom = 0.07908496
+offset_left = 333.0
+offset_top = 24.0
+offset_right = 733.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "No! Don’t leave me… Please, I need you!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect9" type="ColorRect" parent="ColorRect2" unique_id=394109833]
+custom_minimum_size = Vector2(800, 500)
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24765868
+anchor_right = 0.24765868
+offset_left = 100.0
+offset_top = 1143.0
+offset_right = 900.0
+offset_bottom = 1643.0
+color = Color(0.9490196, 0.9098039, 0.8352941, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Dialog" type="Sprite2D" parent="ColorRect2/ColorRect9" unique_id=2128862723]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(364.0989, 200.54248)
+scale = Vector2(16.693682, 12.971404)
+texture = ExtResource("4_yjgem")
+
+[node name="Label2" type="Label" parent="ColorRect2/ColorRect9" unique_id=1378333500]
+material = SubResource("ShaderMaterial_t3ko6")
+custom_minimum_size = Vector2(400, 240)
+custom_maximum_size = Vector2(400, 240)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_top = -0.016
+anchor_right = 0.01
+anchor_bottom = -0.016
+offset_left = 148.09885
+offset_top = 67.54248
+offset_right = 548.0989
+offset_bottom = 307.54248
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "If this is your wish… then for your sake, I will fight on."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect2/ColorRect9" unique_id=87889437]
+material = SubResource("ShaderMaterial_ruonr")
+position = Vector2(380, 372)
+scale = Vector2(2, 2)
+texture = ExtResource("7_t3ko6")
+region_enabled = true
+region_rect = Rect2(272, 0, 104, 128)
+region_filter_clip_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2078923884]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1102961381]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=10313892]
+custom_minimum_size = Vector2(720, 200)
+custom_maximum_size = Vector2(720, 200)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -664.0
+offset_top = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MarginContainer" unique_id=300103486]
+layout_mode = 2
+color = Color(0.15199637, 0.15199634, 0.15199634, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=1597606444]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer" unique_id=1957250552]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer" unique_id=2124817032]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=448293739]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Press "
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=860388515]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=322466052]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_mik3g")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/MarginContainer/CenterContainer/MarginContainer/HBoxContainer" unique_id=961773029]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "to Proceed..."
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control" unique_id=827908201]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(720, 200)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -296.0
+offset_right = 760.0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MarginContainer2" unique_id=1464539545]
+layout_mode = 2
+color = Color(0.15199637, 0.15199634, 0.15199634, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer2" unique_id=614479202]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer" unique_id=375373741]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer" unique_id=170765570]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=2060930501]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Press"
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=2141978010]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=790822726]
+custom_minimum_size = Vector2(140, 140)
+custom_maximum_size = Vector2(140, 140)
+layout_mode = 2
+texture = ExtResource("8_gr7rs")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/MarginContainer2/CenterContainer/MarginContainer/HBoxContainer" unique_id=260644873]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "to Skip"
+
+[node name="MangaAnimationPlayer" type="AnimationPlayer" parent="." unique_id=219257600]
+libraries/ = SubResource("AnimationLibrary_v015s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=924243650]
+libraries/ = SubResource("AnimationLibrary_yjgem")
+autoplay = &"animation"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1624708361]
