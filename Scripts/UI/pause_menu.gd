@@ -10,6 +10,7 @@ var player : Player
 @onready var quit_to_main_menu_button : Button = (
 	$VBoxContainer/CenterContainer3/QuitToMainMenuButton
 )
+
 func _ready() -> void:
 	get_tree().paused = true
 

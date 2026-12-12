@@ -8,8 +8,16 @@ extends Control
 @onready var quit_game_button : Button = (
 	$MarginContainer/VBoxContainer/CenterContainer4/QuitGameButton
 )
+@onready var change_button : Button = (
+	$MarginContainer/VBoxContainer/CenterContainer5/ChangeControlerButton
+)
 
 func _ready() -> void:
+	match Controller.controller :
+		Controller.ControllerEnum.MODERN:
+			change_button.text = " Controls: Modern (A/D + Mouse + Space) "
+		Controller.ControllerEnum.CLASSIC:
+			change_button.text = " Controls: Classic (Arrows + ZXCV) "
 	# Connect Pressed Signals
 	if not play_button.pressed.is_connected(play_game_button_pressed):
 		play_button.pressed.connect(play_game_button_pressed)
@@ -43,7 +51,7 @@ func _ready() -> void:
 #------------------------------------ Button Pressed
 func play_game_button_pressed() -> void:
 	await delay()
-	get_tree().change_scene_to_file("res://Scenes/Levels/level_1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Animation/intro_animation.tscn")
 
 func studio_site_button_pressed() -> void:
 	await delay()
@@ -65,3 +73,13 @@ func hover_on_button() -> void:
 #-------------------------------------- Button Down
 func button_down() -> void:
 	pass
+
+#-------------------------------------- Change Controler Buttons Handle
+func _on_change_controler_button_pressed() -> void:
+	match Controller.controller :
+		Controller.ControllerEnum.MODERN:
+			Controller.change_controller(Controller.ControllerEnum.CLASSIC)
+			change_button.text = " Controls: Classic (Arrows + ZXCV) "
+		Controller.ControllerEnum.CLASSIC:
+			Controller.change_controller(Controller.ControllerEnum.MODERN)
+			change_button.text = " Controls: Modern (A/D + Mouse + Space) "
