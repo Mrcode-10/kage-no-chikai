@@ -81,6 +81,42 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k33u3"]
+bg_color = Color(0.10980392, 0.105882354, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wqme5"]
+bg_color = Color(0.07058824, 0.06666667, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jewm6"]
+bg_color = Color(0.16470589, 0.15686275, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.043137256, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7lva"]
 bg_color = Color(0.36078432, 0.16470589, 0.2, 1)
 border_width_left = 2
@@ -244,6 +280,22 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_mrfpk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4pqbp")
 text = "Studio Site"
 
+[node name="VSplitContainer4" type="VSplitContainer" parent="MarginContainer/VBoxContainer" unique_id=91659736]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="CenterContainer5" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1717251605]
+layout_mode = 2
+
+[node name="ChangeControlerButton" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer5" unique_id=730402350]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_k33u3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wqme5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jewm6")
+text = " Controls: Classic (Arrows + ZXCV) "
+
 [node name="VSplitContainer3" type="VSplitContainer" parent="MarginContainer/VBoxContainer" unique_id=1317921916]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
@@ -284,3 +336,5 @@ custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
 texture = SubResource("AtlasTexture_u7lva")
 flip_h = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer5/ChangeControlerButton" to="." method="_on_change_controler_button_pressed"]
