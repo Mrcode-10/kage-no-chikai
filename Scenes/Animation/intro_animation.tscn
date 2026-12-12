@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cp4ol3jb7077x" path="res://Assets/Sprites/Samurai/Walk.png" id="20_waklm"]
 [ext_resource type="Texture2D" uid="uid://bs4oiivimq5j5" path="res://Assets/Sprites/enter_button.png" id="21_4p8ol"]
 [ext_resource type="Texture2D" uid="uid://db5x64tjw3eg7" path="res://Assets/Sprites/esc_button.png" id="22_jkjsa"]
+[ext_resource type="AudioStream" uid="uid://dsff2tvqousqh" path="res://Assets/Audios/japanese rock3.mp3" id="23_fl72s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pwe8y"]
 shader = ExtResource("2_fl72s")
@@ -1236,3 +1237,8 @@ texture = ExtResource("22_jkjsa")
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "to Enter Battle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=252865671]
+stream = ExtResource("23_fl72s")
+autoplay = true
+parameters/looping = true
