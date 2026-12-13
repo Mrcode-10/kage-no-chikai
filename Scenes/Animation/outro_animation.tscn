@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://yny73nvkqlsv" path="res://Assets/Sprites/Samurai_Archer/Idle.png" id="7_t3ko6"]
 [ext_resource type="Texture2D" uid="uid://db5x64tjw3eg7" path="res://Assets/Sprites/esc_button.png" id="8_gr7rs"]
 [ext_resource type="AudioStream" uid="uid://b3t5e11d3kwms" path="res://Assets/Audios/City Date-a-bgm-asset-pack/Till Death Do Us Part.ogg" id="11_yjgem"]
+[ext_resource type="AudioStream" uid="uid://cuwfursfbaldk" path="res://Assets/Audios/UI/error.wav" id="12_v015s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ruonr"]
 shader = ExtResource("6_prlxg")
@@ -908,3 +909,6 @@ autoplay = &"animation"
 stream = ExtResource("11_yjgem")
 autoplay = true
 parameters/looping = true
+
+[node name="EscAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=137447473]
+stream = ExtResource("12_v015s")
