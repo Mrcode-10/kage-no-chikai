@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://db0plbrcrj7aw" path="res://Assets/Sprites/Ninja_Monk/Run.png" id="6_ipl7p"]
 [ext_resource type="Texture2D" uid="uid://dgdybs07k6vcn" path="res://Assets/Sprites/Ninja_Monk/Cast.png" id="7_sdln2"]
 [ext_resource type="Texture2D" uid="uid://bukajw43cdvxt" path="res://Assets/9.png" id="7_y1a4i"]
+[ext_resource type="AudioStream" uid="uid://1i00rksykljf" path="res://Assets/Audios/SFX/07_human_atk_sword_2.wav" id="11_ipl7p"]
+[ext_resource type="AudioStream" uid="uid://b3dnfixoo1088" path="res://Assets/Audios/SFX/21_orc_damage_3.wav" id="12_fwgwi"]
+[ext_resource type="AudioStream" uid="uid://bs4e6yemfi8u5" path="res://Assets/Audios/SFX/14_human_death_spin.wav" id="13_5kfc0"]
+[ext_resource type="AudioStream" uid="uid://bk4qjlxb50cgg" path="res://Assets/Audios/SFX/07_human_atk_sword_1.wav" id="14_5kfc0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awd3s"]
 atlas = ExtResource("1_jopen")
@@ -486,3 +490,21 @@ position = Vector2(0, 14.666667)
 sprite_frames = SubResource("SpriteFrames_pwe8y")
 frame = 7
 frame_progress = 1.0
+
+[node name="AudioStreamPlayers" type="Node2D" parent="." unique_id=748505885]
+
+[node name="AttackAudioStreamPlayer" type="AudioStreamPlayer2D" parent="AudioStreamPlayers" unique_id=682737614]
+stream = ExtResource("11_ipl7p")
+max_distance = 1500.0
+
+[node name="HitAudioStreamPlayer" type="AudioStreamPlayer2D" parent="AudioStreamPlayers" unique_id=1778086818]
+stream = ExtResource("12_fwgwi")
+max_distance = 1500.0
+
+[node name="DeathAudioStreamPlayer" type="AudioStreamPlayer2D" parent="AudioStreamPlayers" unique_id=56793399]
+stream = ExtResource("13_5kfc0")
+max_distance = 1500.0
+
+[node name="ShotAudioStreamPlayer2" type="AudioStreamPlayer2D" parent="AudioStreamPlayers" unique_id=143094821]
+stream = ExtResource("14_5kfc0")
+max_distance = 1500.0
