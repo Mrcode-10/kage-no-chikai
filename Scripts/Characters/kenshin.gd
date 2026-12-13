@@ -19,6 +19,7 @@ enum State {
 @export var pause_menu_file : PackedScene
 @export var pause_menu_canvas_layer : CanvasLayer
 @export var game_over_scene : PackedScene
+@export var attack_sound_frames : Array[int]
 var pause_menu_opened : bool = false
 var stomp_enemy_count : int = 0
 var state : State = State.IDLE
@@ -39,6 +40,12 @@ var can_landing : bool = false
 @onready var stimp_timer: Timer = $Timers/StimpTimer
 @onready var attack_area_left: Area2D = $AttackAreaLeft
 @onready var attack_area_right: Area2D = $AttackAreaRight
+@onready var audio_player_attack : AudioStreamPlayer = $AudioStreamPlayers/AttackAudioStreamPlayer
+@onready var audio_player_bow : AudioStreamPlayer = $AudioStreamPlayers/BowAttackAudioStreamPlayer
+@onready var power_attack_audio : AudioStreamPlayer = $AudioStreamPlayers/PowerAttackAudioStreamPlayer
+@onready var audio_player_hurt : AudioStreamPlayer = $AudioStreamPlayers/HurtAudioStreamPlayer
+@onready var audio_player_death : AudioStreamPlayer = $AudioStreamPlayers/DeathAudioStreamPlayer
+@onready var audio_player_jump : AudioStreamPlayer = $AudioStreamPlayers/JumpAudioStreamPlayer
 
 func _ready() -> void:
 	# Connect the animation_finished signal to the function.
@@ -112,6 +119,7 @@ func _physics_process(delta: float) -> void:
 			print("Jump Buffer Started")
 		# DEBUG END
 	if can_jump and jump_button_pressed:
+		sound_jump()
 		velocity.y = jump_velocity
 		can_jump = false
 		jump_button_pressed = false
@@ -155,6 +163,7 @@ func change_state(new_state: State) -> void:
 		State.SHOT:
 			animated_sprite.play("shot")
 		State.DEATH:
+			sound_death()
 			animated_sprite.play("death")
 		State.JUMP:
 			animated_sprite.play("jump")
@@ -258,6 +267,7 @@ func die() -> void:
 func get_hurt() -> void:
 	if not is_dead:
 		Engine.time_scale = 1
+		sound_hurt()
 		change_state(State.HURT)
 		can_change_state = false
 
@@ -304,6 +314,9 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 	
 	if animated_sprite.animation == "attack" :
 		attack_to_konia()
+	
+	if animated_sprite.animation == "attack" and animated_sprite.frame in attack_frames:
+		sound_attack()
 
 	if animated_sprite.animation == "attack" and animated_sprite.frame in attack_frames:
 		attack()
@@ -311,9 +324,11 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 	elif animated_sprite.animation == "power_attack" and animated_sprite.frame == 3:
 		# TODO
 		power_attack()
+		sound_power_attack()
 
 	elif animated_sprite.animation == "shot" and animated_sprite.frame == 11 :
 		spawn_arrow()
+		sound_bow()
 
 #--------------------------------- Spawn Arrow
 func spawn_arrow() -> void:
@@ -408,3 +423,23 @@ func power_attack() -> void:
 		PlayerManager.decrease_stamina(20)
 		Engine.time_scale = 0.5
 		PlayerManager.player_power_attack_begin.emit()
+
+
+#-------------------------------------- Sound Handle
+func sound_attack() -> void:
+	audio_player_attack.play()
+	
+func sound_bow() -> void:
+	audio_player_bow.play()
+	
+func sound_power_attack() -> void:
+	power_attack_audio.play()
+
+func sound_hurt() -> void:
+	audio_player_hurt.play()
+
+func sound_death() -> void:
+	audio_player_death.play()
+
+func sound_jump() -> void:
+	audio_player_jump.play()
