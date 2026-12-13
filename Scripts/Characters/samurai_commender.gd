@@ -26,6 +26,7 @@ enum State {
 @export var explosion_two : PackedScene
 @export var explosion_change : float = 0
 @export var is_invulnerable_or_dead_time : float = 0.5
+@export var attack_audio_frames : Array[int]
 var explosion_targets : Array[Node]
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
@@ -63,6 +64,11 @@ var hp_tween : Tween
 )
 @onready var explosion_animated_sprite : AnimatedSprite2D = $ExplosionAnimtedSprite
 @onready var hp_bar : ProgressBar = $ProgressBar
+@onready var audio_player_attack : AudioStreamPlayer = $AudioStreamPlayers/AttackAudioStreamPlayer
+@onready var audio_player : AudioStreamPlayer = $AudioStreamPlayers/AudioStreamPlayer
+@onready var audio_player_death : AudioStreamPlayer = $AudioStreamPlayers/DeathAudioStreamPlayer
+@onready var audio_player_hit : AudioStreamPlayer = $AudioStreamPlayers/HitAudioStreamPlayer
+@onready var audio_player_protect : AudioStreamPlayer = $AudioStreamPlayers/ProtectAudioStreamPlayer2
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -306,7 +312,8 @@ func animation_frame_changed() -> void :
 		explosion_begin()
 	if state == State.ATTACK and animated_sprite.frame in attack_frames:
 		attack()
-
+	if state == State.ATTACK and animated_sprite.frame in attack_audio_frames:
+		sound_attack()
 	#elif state == State.CAST and animated_sprite.frame in cast_frames:
 		#cast_spawn()
 	
@@ -344,12 +351,14 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		change_explosion_chance()
 		# Death handle
 		if health == 0 :
+			sound_death()
 			is_dead = true
 			can_attack = false
 			finish_attack()
 			death()
 		# Hurt Handle
 		else :
+			sound_hit()
 			finish_attack()
 			change_state(State.HURT)
 		if is_invulnerable_or_dead_timer.is_stopped():
@@ -580,6 +589,7 @@ func visible_on_scrreen_exited() -> void:
 func protect() -> bool:
 	var random_number : float = randf()
 	if random_number <= protect_change_number :
+		sound_protect()
 		change_state(State.PROTECT)
 		return true
 	return false
@@ -633,6 +643,7 @@ func explosion_begin() -> void:
 	if explosion_targets and explosion_check_chance():
 		explosion_animated_sprite.show()
 		explosion_animated_sprite.play("default")
+		sound()
 
 func explosion_animation_finished() -> void:
 	explosion()
@@ -651,3 +662,20 @@ func hp_animation() -> void:
 #--------------------------------------- Is Invulnerable Or Dead Timer Handle
 func _on_is_invulnerable_or_dead_timer_timeout() -> void:
 	is_invulnerable_or_dead = false
+	
+	
+#--------------------------------------- Audio Handle
+func sound_attack() -> void:
+	audio_player_attack.play()
+
+func sound() -> void:
+	audio_player.play()
+
+func sound_death() -> void:
+	audio_player_death.play()
+	
+func sound_hit() -> void:
+	audio_player_hit.play()
+	
+func sound_protect() -> void:
+	audio_player_protect.play()
