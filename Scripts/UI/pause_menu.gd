@@ -10,6 +10,8 @@ var player : Player
 @onready var quit_to_main_menu_button : Button = (
 	$VBoxContainer/CenterContainer3/QuitToMainMenuButton
 )
+@onready var hover_sound : AudioStreamPlayer = $HoverAudioStreamPlayer
+@onready var click_sound : AudioStreamPlayer = $ClickAudioStreamPlayer
 
 func _ready() -> void:
 	get_tree().paused = true
@@ -54,12 +56,12 @@ func delay() -> void:
 
 #------------------------------------- Hover Function
 func hover_on_button() -> void:
-	pass
+	hover_sound.play()
 
 
 #-------------------------------------- Button Down
 func button_down() -> void:
-	pass
+	click_sound.play()
 
 #-------------------------------------- Unhandle Input
 func _unhandled_input(event: InputEvent) -> void:
