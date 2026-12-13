@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://d0qpbsc8m7j7t" path="res://Assets/BackGround/2/Night/4.png" id="5_nqqw2"]
 [ext_resource type="Texture2D" uid="uid://do7f0p6pbulao" path="res://Assets/BackGround/2/Night/5.png" id="6_hanoc"]
 [ext_resource type="AudioStream" uid="uid://mxpkfq68okvs" path="res://Assets/Audios/japanese rain.mp3" id="9_deree"]
+[ext_resource type="AudioStream" uid="uid://ddrtw607r78pl" path="res://Assets/Audios/UI/button_click_01.wav" id="10_nqqw2"]
+[ext_resource type="AudioStream" uid="uid://bor4ackop8tjx" path="res://Assets/Audios/UI/back_click.wav" id="11_hanoc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1dhq"]
 bg_color = Color(0.78431374, 0.5882353, 0.18039216, 1)
@@ -247,3 +249,9 @@ flip_h = true
 stream = ExtResource("9_deree")
 autoplay = true
 parameters/looping = true
+
+[node name="ClickAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1283050818]
+stream = ExtResource("10_nqqw2")
+
+[node name="HoverAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1768116318]
+stream = ExtResource("11_hanoc")
