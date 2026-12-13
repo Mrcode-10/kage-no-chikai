@@ -11,6 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://b5fe8i82oml4t" path="res://Assets/Sprites/Samurai_Commander/Idle.png" id="9_sdbug"]
 [ext_resource type="Texture2D" uid="uid://wtj5ppghmkuc" path="res://Assets/Sprites/Samurai_Commander/Protect.png" id="10_4g0kt"]
 [ext_resource type="Texture2D" uid="uid://bc7xjd3qrseul" path="res://Assets/Sprites/Samurai_Commander/Run.png" id="10_22ch4"]
+[ext_resource type="AudioStream" uid="uid://gne1oppv5jys" path="res://Assets/Audios/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.wav" id="12_wcy8i"]
+[ext_resource type="AudioStream" uid="uid://n4tt4w57136g" path="res://Assets/Audios/Step 2 - Audio Files/7 - Damage/Male/Sean Lenhart/damage_1_sean.wav" id="13_psmbq"]
+[ext_resource type="AudioStream" uid="uid://hqpybucjpwvn" path="res://Assets/Audios/Step 2 - Audio Files/8 - Death/Male/Sean Lenhart/death_1_sean.wav" id="14_wcy8i"]
+[ext_resource type="AudioStream" uid="uid://dnavcl7e0mxhe" path="res://Assets/Audios/Spells/Waterspray 2.wav" id="15_psmbq"]
+[ext_resource type="AudioStream" uid="uid://dtmu1mgrxaumq" path="res://Assets/Audios/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/Sword Blocked 1.wav" id="16_psmbq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vrv5r"]
 atlas = ExtResource("2_4g0kt")
@@ -415,6 +420,7 @@ attack_time = 1.0
 attack_first_delay = 0.5
 distance = 70.0
 attack_frames = Array[int]([2, 8, 11])
+attack_audio_frames = Array[int]([0, 5, 10])
 
 [node name="ExplosionAnimtedSprite" type="AnimatedSprite2D" parent="." unique_id=793859527]
 scale = Vector2(2.2, 2.2)
@@ -425,8 +431,9 @@ frame_progress = 1.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942343528]
 position = Vector2(6.0000005, -14.666667)
 sprite_frames = SubResource("SpriteFrames_et0hi")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
+frame = 12
 
 [node name="CollisionShapeBottom" type="CollisionShape2D" parent="." unique_id=1810900557]
 position = Vector2(1, 46)
@@ -517,5 +524,22 @@ offset_top = -72.666664
 offset_right = 107.99999
 offset_bottom = -52.666664
 show_percentage = false
+
+[node name="AudioStreamPlayers" type="Node" parent="." unique_id=1417270729]
+
+[node name="AttackAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=1530176486]
+stream = ExtResource("12_wcy8i")
+
+[node name="HitAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=907458396]
+stream = ExtResource("13_psmbq")
+
+[node name="DeathAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=1644013395]
+stream = ExtResource("14_wcy8i")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=70887095]
+stream = ExtResource("15_psmbq")
+
+[node name="ProtectAudioStreamPlayer2" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=732986297]
+stream = ExtResource("16_psmbq")
 
 [connection signal="timeout" from="Timers/IsInvulnerableOrDeadTimer" to="." method="_on_is_invulnerable_or_dead_timer_timeout"]
