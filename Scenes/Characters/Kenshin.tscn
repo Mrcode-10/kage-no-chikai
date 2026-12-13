@@ -12,6 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://caeb7ae3fkwl8" path="res://Assets/Sprites/Samurai_Archer/Run.png" id="8_kandp"]
 [ext_resource type="Texture2D" uid="uid://d0ytaptyhl0ux" path="res://Assets/Sprites/Samurai_Archer/Shot.png" id="9_kbxw0"]
 [ext_resource type="Texture2D" uid="uid://yltews8jvkwm" path="res://Assets/Sprites/Samurai_Archer/Walk.png" id="10_43oqr"]
+[ext_resource type="AudioStream" uid="uid://djsec46hw7u3u" path="res://Assets/Audios/Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.wav" id="13_kl3nu"]
+[ext_resource type="AudioStream" uid="uid://0iox7vesphj8" path="res://Assets/Audios/Attacks/Bow Attacks Hits and Blocks/Bow Attack 1.wav" id="14_o3cu6"]
+[ext_resource type="AudioStream" uid="uid://c0j8ayu6pk6wm" path="res://Assets/Audios/Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 1.wav" id="15_4lwkm"]
+[ext_resource type="AudioStream" uid="uid://bwvtaana284tm" path="res://Assets/Audios/Step 2 - Audio Files/7 - Damage/Male/Alex Brodie/damage_2_alex.wav" id="16_o3p78"]
+[ext_resource type="AudioStream" uid="uid://dr3dm6ff7ok8h" path="res://Assets/Audios/Step 2 - Audio Files/8 - Death/Male/Alex Brodie/death_2_alex.wav" id="17_kandp"]
+[ext_resource type="AudioStream" uid="uid://ph52u5c1yenv" path="res://Assets/Audios/SFX/12_human_jump_3.wav" id="18_kbxw0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1bh0"]
 atlas = ExtResource("1_yo376")
@@ -591,6 +597,7 @@ collision_layer = 2
 script = ExtResource("1_k6uj3")
 jump_velocity = -480.0
 arrow_file = ExtResource("2_5v8ci")
+attack_sound_frames = Array[int]([0, 5, 10])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1156586980]
 position = Vector2(0, -23)
@@ -641,3 +648,23 @@ collision_mask = 12
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackAreaRight" unique_id=1230938805]
 position = Vector2(38, 10)
 shape = SubResource("CapsuleShape2D_gtiic")
+
+[node name="AudioStreamPlayers" type="Node" parent="." unique_id=1931715532]
+
+[node name="AttackAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=540803010]
+stream = ExtResource("13_kl3nu")
+
+[node name="BowAttackAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=196887985]
+stream = ExtResource("14_o3cu6")
+
+[node name="PowerAttackAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=922760218]
+stream = ExtResource("15_4lwkm")
+
+[node name="HurtAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=2142808288]
+stream = ExtResource("16_o3p78")
+
+[node name="DeathAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=1896107219]
+stream = ExtResource("17_kandp")
+
+[node name="JumpAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayers" unique_id=632067934]
+stream = ExtResource("18_kbxw0")
