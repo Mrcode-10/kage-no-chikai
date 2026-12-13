@@ -20,7 +20,7 @@ enum State {
 @export var konai_file : PackedScene
 @export var attack_frames : Array[int] = [2 , 8]
 @export var cast_frames : Array[int] = [1,3]
-@export var heal_item_changce_number : float = 1
+@export var heal_item_changce_number : float = 0.3
 @export var attack_sound_frames : Array[int] = [0 , 5]
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false

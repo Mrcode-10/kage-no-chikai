@@ -574,90 +574,110 @@ script = ExtResource("11_k2mw1")
 [node name="NinjaMonikBody2D8" parent="Enemies" unique_id=661186584 instance=ExtResource("8_rb0md")]
 position = Vector2(6257, 841)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="Ninja_PeasantBody5" parent="Enemies" unique_id=1877337389 instance=ExtResource("9_u5ghp")]
 position = Vector2(6408, 842)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="NinjaMonikBody2D9" parent="Enemies" unique_id=1911851949 instance=ExtResource("8_rb0md")]
 position = Vector2(6553, 839)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="NinjaMonikBody2D10" parent="Enemies" unique_id=1021871580 instance=ExtResource("8_rb0md")]
 position = Vector2(6706, 842)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="Ninja_PeasantBody6" parent="Enemies" unique_id=1984025909 instance=ExtResource("9_u5ghp")]
 position = Vector2(6835, 841)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="NinjaMonikBody2D11" parent="Enemies" unique_id=1439542277 instance=ExtResource("8_rb0md")]
 position = Vector2(6988, 841)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="Ninja_PeasantBody7" parent="Enemies" unique_id=1261743515 instance=ExtResource("9_u5ghp")]
 position = Vector2(7109, 839)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="Ninja_PeasantBody8" parent="Enemies" unique_id=43251155 instance=ExtResource("9_u5ghp")]
 position = Vector2(7240, 846)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="NinjaMonikBody2D12" parent="Enemies" unique_id=234044128 instance=ExtResource("8_rb0md")]
 position = Vector2(7361, 849)
 speed = 300.0
+heal_item_changce_number = 0.6
 
 [node name="NinjaMonikBody2D" parent="Enemies" unique_id=1751137401 instance=ExtResource("8_rb0md")]
 position = Vector2(1774, 744)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.2
 
 [node name="NinjaMonikBody2D5" parent="Enemies" unique_id=1902376194 instance=ExtResource("8_rb0md")]
 position = Vector2(1617.0001, 744)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.2
 
 [node name="Ninja_PeasantBody" parent="Enemies" unique_id=1784337700 instance=ExtResource("9_u5ghp")]
 position = Vector2(2336, 747)
 speed = 300.0
+chance_number_for_two_attack = 0.2
 
 [node name="NinjaMonikBody2D2" parent="Enemies" unique_id=1246822106 instance=ExtResource("8_rb0md")]
 position = Vector2(3235, 745)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.4
 
 [node name="NinjaMonikBody2D6" parent="Enemies" unique_id=1255067997 instance=ExtResource("8_rb0md")]
 position = Vector2(3031, 745)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.4
 
 [node name="NinjaMonikBody2D7" parent="Enemies" unique_id=425641182 instance=ExtResource("8_rb0md")]
 position = Vector2(3131, 745)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.4
 
 [node name="NinjaMonikBody2D3" parent="Enemies" unique_id=1673083207 instance=ExtResource("8_rb0md")]
 position = Vector2(4219, 698)
 speed = 300.0
+heal_item_changce_number = 0.5
 
 [node name="Ninja_PeasantBody2" parent="Enemies" unique_id=1442521427 instance=ExtResource("9_u5ghp")]
 position = Vector2(5101, 646)
 speed = 300.0
 chance_number_for_two_attack = 0.5
+heal_item_changce_number = 0.5
 
 [node name="Ninja_PeasantBody3" parent="Enemies" unique_id=1899056223 instance=ExtResource("9_u5ghp")]
 position = Vector2(5461, 650)
 speed = 300.0
 chance_number_for_two_attack = 0.5
+heal_item_changce_number = 0.5
 
 [node name="Ninja_PeasantBody4" parent="Enemies" unique_id=1851539489 instance=ExtResource("9_u5ghp")]
 position = Vector2(3401, 745)
 speed = 300.0
 chance_number_for_two_attack = 0.0
+heal_item_changce_number = 0.5
 
 [node name="NinjaMonikBody2D4" parent="Enemies" unique_id=217754459 instance=ExtResource("8_rb0md")]
 position = Vector2(5928, 652)
 speed = 300.0
+heal_item_changce_number = 0.5
 
 [node name="DeadZoneArea" type="Area2D" parent="." unique_id=1955831400]
 position = Vector2(0, 608)
