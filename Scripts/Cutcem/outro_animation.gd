@@ -2,7 +2,9 @@ extends Node2D
 
 var animation_count : int = 0
 var can_change_animation : bool = true
+var flag : bool = true
 @onready var animation_player : AnimationPlayer = $MangaAnimationPlayer
+@onready var audio_stream_player_esc : AudioStreamPlayer = $EscAudioStreamPlayer
 
 func _ready() -> void:
 	if not animation_player.animation_finished.is_connected(animation_finished):
@@ -35,14 +37,15 @@ func animation_finished(anim_name : StringName) -> void:
 			
 #--------------------------------------------- Input Handle
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("enter") and can_change_animation:
+	if event.is_action_pressed("enter") and can_change_animation and flag:
 		animation_handler()
-	elif event.is_action_pressed("esc"):
+	elif event.is_action_pressed("esc") and flag:
+		flag = false
+		audio_stream_player_esc.play()
 		animation_player.play("animation8")
 
 
 #----------------------------------------------- Change Scene
 func change_scene() -> void:
-	# TODO
 	PlayerManager.reset()
-	get_tree().change_scene_to_file("res://Scenes/UI/main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/UI/credit.tscn")
