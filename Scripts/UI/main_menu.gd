@@ -11,6 +11,8 @@ extends Control
 @onready var change_button : Button = (
 	$MarginContainer/VBoxContainer/CenterContainer5/ChangeControlerButton
 )
+@onready var hover_sound : AudioStreamPlayer = $HoverAudioStreamPlayer
+@onready var click_sound : AudioStreamPlayer = $ClickAudioStreamPlayer
 
 func _ready() -> void:
 	match Controller.controller :
@@ -31,6 +33,9 @@ func _ready() -> void:
 	# Connect Hover Signals
 	if not play_button.mouse_entered.is_connected(hover_on_button):
 		play_button.mouse_entered.connect(hover_on_button)
+	
+	if not change_button.mouse_entered.is_connected(hover_on_button):
+		change_button.mouse_entered.connect(hover_on_button)
 
 	if not studio_site_button.mouse_entered.is_connected(hover_on_button):
 		studio_site_button.mouse_entered.connect(hover_on_button)
@@ -47,6 +52,9 @@ func _ready() -> void:
 
 	if not quit_game_button.button_down.is_connected(button_down) :
 		quit_game_button.button_down.connect(button_down)
+	
+	if not change_button.button_down.is_connected(button_down):
+		change_button.button_down.connect(button_down)
 
 #------------------------------------ Button Pressed
 func play_game_button_pressed() -> void:
@@ -67,12 +75,12 @@ func delay() -> void:
 
 #------------------------------------- Hover Function
 func hover_on_button() -> void:
-	pass
+	hover_sound.play()
 
 
 #-------------------------------------- Button Down
 func button_down() -> void:
-	pass
+	click_sound.play()
 
 #-------------------------------------- Change Controler Buttons Handle
 func _on_change_controler_button_pressed() -> void:
