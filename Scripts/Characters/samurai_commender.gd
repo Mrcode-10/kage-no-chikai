@@ -624,19 +624,19 @@ func change_explosion_chance() -> void:
 	elif health <= 160 and health > 120 :
 		explosion_change = 0.4
 		protect_change_number = 0.6
-		is_invulnerable_or_dead_time = 2
+		is_invulnerable_or_dead_time = 1.5
 		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 	
 	elif health <= 120 and health > 80 :
 		explosion_change = 0.5
 		protect_change_number = 0.65
-		is_invulnerable_or_dead_time = 3
+		is_invulnerable_or_dead_time = 2
 		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 	
 	elif health <= 80 :
 		explosion_change = 0.6
 		protect_change_number = 0.7
-		is_invulnerable_or_dead_time = 4
+		is_invulnerable_or_dead_time = 2.5
 		is_invulnerable_or_dead_timer.wait_time = is_invulnerable_or_dead_time
 
 func explosion_begin() -> void:
