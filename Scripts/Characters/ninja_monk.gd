@@ -21,6 +21,7 @@ enum State {
 @export var attack_frames : Array[int] = [2 , 8]
 @export var cast_frames : Array[int] = [1,3]
 @export var heal_item_changce_number : float = 1
+@export var attack_sound_frames : Array[int] = [0 , 5]
 var can_uer_power_attack : bool = false
 var can_use_cast_attack : bool = false
 var can_use_two_attack : bool = false
@@ -55,6 +56,10 @@ var heal_item_file : PackedScene = preload("res://Scenes/Objects/rice_heal.tscn"
 	$VisibleOnScreenNotifier2D
 )
 @onready var death_animated_sprite : AnimatedSprite2D = $DeathAnimatedSprite
+@onready var audio_player_hit : AudioStreamPlayer2D = $AudioStreamPlayers/HitAudioStreamPlayer
+@onready var audio_player_death : AudioStreamPlayer2D = $AudioStreamPlayers/DeathAudioStreamPlayer
+@onready var audio_player_shot : AudioStreamPlayer2D = $AudioStreamPlayers/ShotAudioStreamPlayer2
+@onready var audio_player_attack : AudioStreamPlayer2D = $AudioStreamPlayers/AttackAudioStreamPlayer
 
 #--------------------------- Ready and
 func _ready() -> void:
@@ -291,6 +296,9 @@ func comparison_player_and_enemy_x() -> bool:
 	return player.global_position.x > global_position.x
 
 func animation_frame_changed() -> void :
+	if state == State.ATTACK and animated_sprite.frame in attack_sound_frames:
+		sound_attack()
+	
 	if state == State.ATTACK and animated_sprite.frame in attack_frames:
 		attack()
 
@@ -323,12 +331,14 @@ func take_damage_for_enemy(damage_number:float) -> void :
 		health = maxf(health-damage_number,0)
 		# Death handle
 		if health == 0 :
+			sound_death()
 			is_dead = true
 			can_attack = false
 			finish_attack()
 			death()
 		# Hurt Handle
 		else :
+			sound_hit()
 			finish_attack()
 			change_state(State.HURT)
 		is_invulnerable_or_dead = true
@@ -486,15 +496,13 @@ func cast_spawn() -> void:
 		return
 	var konai : Konai = konai_file.instantiate()
 	if konai != null :
+		sound_shot()
 		if animated_sprite.flip_h:
-				# TODO
 				konai.global_position = left_target.global_position
 				konai.set("direction", -1)
 		else:
-			# TODO
 			konai.global_position = right_target.global_position
 			konai.set("direction", 1)
-			# TODO Implement arrow shooting logic here
 		get_tree().current_scene.add_child(konai)
 
 
@@ -563,3 +571,17 @@ func spawn_heal_item() -> void:
 		var heal_item : Node2D = heal_item_file.instantiate()
 		heal_item.global_position = global_position
 		get_tree().current_scene.add_child(heal_item)
+
+
+#-------------------------------------- Audio Handle
+func sound_hit() -> void:
+	audio_player_hit.play()
+
+func sound_death() -> void:
+	audio_player_death.play()
+
+func sound_shot() -> void:
+	audio_player_shot.play()
+	
+func sound_attack() -> void:
+	audio_player_attack.play()
